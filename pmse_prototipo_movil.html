@@ -106,9 +106,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
+  
+    /* En pantallas anchas se muestra con el ancho de un celular. */
+    @media (min-width: 600px) {
+      html { background: #101010; }
+      body { max-width: 430px; margin-inline: auto !important; box-shadow: 0 0 0 1px #3a3a3a; }
+      #m-drawer { left: calc(50% - 215px) !important; right: calc(50% - 215px) !important; }
+    }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
   <!-- Sticky Mobile Header -->
   <header class="sticky top-0 z-40 bg-carbon-deep text-on-carbony h-14 border-t-2 border-primary px-gutter-sm flex items-center justify-between gap-2">
@@ -117,7 +124,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
       </button>
       <button type="button" onclick="mNav(&#39;home&#39;)" class="bg-surface px-2 py-0.5 rounded flex items-center">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkGIwQvaFdtjyiCU4i8eJk_HaO5T-fp48A2dsHclmwOhj6zUPX0GD0sUsyTgDLN84qsw2pb1fLaENDeZ96iW0g_KhX1hGy7p7dIM7uosj2tK-BsS4U96HGYmvwoJEmXuxokMxiZph11tbTO90nAp8V_0rV13TwCIDk_mKsLjYSiZXJRXeNLmB5KeJFeG1w7hjrHedH-mm-pPApVlFppxmI0LHXTkzftjVOPhnAUNKXmW7sWuo7GmthOHV8" alt="PMSE" class="h-6 w-auto object-contain">
+        <img src="images/logo_pmse.png" alt="PMSE" class="h-6 w-auto object-contain">
       </button>
     </div>
 
@@ -134,7 +141,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Slide-out Mobile Drawer -->
   <div id="m-drawer" hidden class="fixed inset-0 z-50 bg-pure-black/75 flex">
-    <nav class="w-72 min-h-[884px] bg-carbon-deep text-on-carbony p-gutter-md flex flex-col justify-between border-r border-graphite" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <nav class="w-72 min-h-screen bg-carbon-deep text-on-carbony p-gutter-md flex flex-col justify-between border-r border-graphite" data-stitch-vh="min-h-[884px]===min-h-screen">
       <div class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between border-b border-graphite pb-gutter-sm">
           <span class="font-headline text-title-lg uppercase text-secondary">PMSE · Gardena, CA</span>
@@ -155,7 +162,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- MOBILE HOME -->
   <main id="m-view-home" class="flex-1 flex flex-col">
     <section class="relative bg-carbony text-on-carbony h-[400px] overflow-hidden">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsB-M-24mgBugtm8CrOGfQQVPeU8Udr453yb69eUd-VUnKcTqTQbHccZc4pWc5q5NjVnWt9gAiQcdCL7meESYNaP7nOCLru0qJmk8kbridai4LCYo6226dT6TFq5v0hy6oJW810TaAj9wGpzrBXYByaCB14P72Bn0q4wgqhfvT13dQ0nguJfbcp5P44_Rmwfd_V-FX5Dmmy9GbMuS7s6PCUxXEs6Zon53sKKiRUqGgG6hrsu4hbjWM7wMwPg" alt="Camión Vactor PMSE" class="w-full h-full object-cover opacity-75">
+      <img src="images/hero_vactor_truck.jpg" alt="Camión Vactor PMSE" class="w-full h-full object-cover opacity-75">
       <div class="absolute inset-0 bg-gradient-to-t from-pure-black via-carbony/85 to-carbony/45"></div>
       <div class="absolute inset-0 p-gutter-md flex flex-col justify-end gap-gutter-sm">
         <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-mi18n="hero.kicker">Gardena, CA · Maquinaria Pesada</span>
@@ -193,7 +200,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
       <span data-mi18n="detail.back">Catálogo</span>
     </button>
-    <img id="m-det-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAoPpcM0Qgj6uS5Wnsz-iv3ABrSPNX2fpYjvvI3tZBsxmhU_5WviRO5HvPNA4kLKsxzgNpcU4sQSC5tKYp4kHEkFMDSqT7viQTlLw7qtEzMWuym_AppJnXI8S9dtRLyzNVI3gYlUEDcsTSZ7puIWlJrdQuQZg9iQdz_wb1Tr7Fwzla8pfB31DLs8nrhh9J40-LUGPwb1OSa5oldZNNL8iJwv_6-Q9UiCk3PPnoMkoQau_ANg9c" alt="Equipo" class="w-full h-52 object-cover rounded border border-outline-variant">
+    <img id="m-det-img" src="images/cat_vactor.jpg" alt="Equipo" class="w-full h-52 object-cover rounded border border-outline-variant">
     <div>
       <span id="m-det-badge" class="px-2 py-0.5 bg-primary-container text-on-primary-container rounded font-label text-label-sm uppercase">Reacondicionado</span>
       <h1 id="m-det-title" class="font-display text-headline-lg-mobile uppercase text-on-surface mt-1">Vac-Con V311HNA</h1>
@@ -248,17 +255,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     };
 
     const MCATS = [
-      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrCp7D58BbBwz7GwhqeicQW6-ccBxy4xKCVugT6Z6BhqEanDVSzlKwHivYaE8lWGmeNMq0HBAfJ-32AQpmCBU5FOwRedFhh1Spg_0pOBPtXr6QNTWmU3tCFCjpV1KWRJiPkyu-tidTYM0wzxoanypjYxxGBZYylRPth-6z_uYq6-wut7EoB5ZK-SX8BOjlXmfopYA6EruqJH9bGWO7xN7vWMiN8iWH9rSgknryAjvM4KCzKdOAxTs0UZ', es: 'Desasolve', en: 'Jetting' },
-      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn', es: 'Inspección CCTV', en: 'CCTV Cameras' },
-      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrAoPpcM0Qgj6uS5Wnsz-iv3ABrSPNX2fpYjvvI3tZBsxmhU_5WviRO5HvPNA4kLKsxzgNpcU4sQSC5tKYp4kHEkFMDSqT7viQTlLw7qtEzMWuym_AppJnXI8S9dtRLyzNVI3gYlUEDcsTSZ7puIWlJrdQuQZg9iQdz_wb1Tr7Fwzla8pfB31DLs8nrhh9J40-LUGPwb1OSa5oldZNNL8iJwv_6-Q9UiCk3PPnoMkoQau_ANg9c', es: 'Tipo Vactor', en: 'Vactor Trucks' },
-      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrA9suzPOka1ScPNnvM9-QuueBE4GrtXn_AgLbolqZ1nBgF8qVrtbvB0HyJnVq01CTQgk0oaX-qjJLsWsl8wBMDUqNTWZ76xWbFgRBzn2hHynnCS1wl4vRj0RhP5t_wdrl3Rm5s1BPRCJcCRLuv6mGUle-K_jRDfW3RG46_iepCTyyOoIfJbEivvj7l7OaD-gukJT7PRoJNl9qa_txfItGc9NiquUqG5039MUKmlCXNdLZUmeg', es: 'Refacciones', en: 'OEM Parts' }
+      { img: 'images/cat_desasolve.jpg', es: 'Desasolve', en: 'Jetting' },
+      { img: 'images/hero_inspection_camera.jpg', es: 'Inspección CCTV', en: 'CCTV Cameras' },
+      { img: 'images/cat_vactor.jpg', es: 'Tipo Vactor', en: 'Vactor Trucks' },
+      { img: 'images/cat_partes.jpg', es: 'Refacciones', en: 'OEM Parts' }
     ];
 
     const MPRODS = [
-      { id: 'v311', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAoPpcM0Qgj6uS5Wnsz-iv3ABrSPNX2fpYjvvI3tZBsxmhU_5WviRO5HvPNA4kLKsxzgNpcU4sQSC5tKYp4kHEkFMDSqT7viQTlLw7qtEzMWuym_AppJnXI8S9dtRLyzNVI3gYlUEDcsTSZ7puIWlJrdQuQZg9iQdz_wb1Tr7Fwzla8pfB31DLs8nrhh9J40-LUGPwb1OSa5oldZNNL8iJwv_6-Q9UiCk3PPnoMkoQau_ANg9c', psi: '3,000 PSI', gpm: '80 GPM', es: { name: 'Vac-Con V311HNA', badge: 'Reacondicionado', desc: 'Camión combinado municipal con bomba triplex certificada.' }, en: { name: 'Vac-Con V311HNA', badge: 'Refurbished', desc: 'Municipal combination truck with certified triplex pump.' } },
-      { id: 'h4018', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCp7D58BbBwz7GwhqeicQW6-ccBxy4xKCVugT6Z6BhqEanDVSzlKwHivYaE8lWGmeNMq0HBAfJ-32AQpmCBU5FOwRedFhh1Spg_0pOBPtXr6QNTWmU3tCFCjpV1KWRJiPkyu-tidTYM0wzxoanypjYxxGBZYylRPth-6z_uYq6-wut7EoB5ZK-SX8BOjlXmfopYA6EruqJH9bGWO7xN7vWMiN8iWH9rSgknryAjvM4KCzKdOAxTs0UZ', psi: '4,000 PSI', gpm: '18 GPM', es: { name: 'Hydro-Jetter 4000 PSI', badge: 'Nuevo', desc: 'Unidad compacta sobre remolque tándem para contratistas.' }, en: { name: 'Trailer Jetter 4000 PSI', badge: 'New', desc: 'Compact tandem-axle trailer jetter for contractors.' } },
-      { id: 'cctv', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn', psi: 'IP68', gpm: '200 FT', es: { name: 'Cámara CCTV 200 ft', badge: 'Nuevo', desc: 'Cabezal autonivelante con sonda de 512 Hz integrada.' }, en: { name: 'CCTV Camera 200 ft', badge: 'New', desc: 'Self-leveling head with built-in 512 Hz sonde.' } },
-      { id: 'cono', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBtJJ_KEqRUSOrzZQgOLlPSt5oKRQ-J8xm7Hu4zaEMb9M6n6HeOUisKtWe27YDnTXehdFlEU_TPLS_Zf2xDuZEPnSvsZBd-MgFrq7zM55MtR11WDBLdG1UaFnE8ygSPRK0g05XH5h_DPiJ6vgIHbXY_UkB-Be04vMtATPJ8o5hqoNKdyepTE7tnnXA2lPGbUTG8RuY_splNfX4klTrM62FSDb4gFwS_3rZ2jnpWWwli6PMFBVG-LvA1JB8', psi: '27" Hg', gpm: '3,200 CFM', es: { name: 'Succión Bajo Cono', badge: 'Reacondicionado', desc: 'Unidad ágil para pozos estrechos y zonas urbanas.' }, en: { name: 'Under-Cone Vacuum', badge: 'Refurbished', desc: 'Agile vacuum unit for narrow urban manholes.' } }
+      { id: 'v311', img: 'images/cat_vactor.jpg', psi: '3,000 PSI', gpm: '80 GPM', es: { name: 'Vac-Con V311HNA', badge: 'Reacondicionado', desc: 'Camión combinado municipal con bomba triplex certificada.' }, en: { name: 'Vac-Con V311HNA', badge: 'Refurbished', desc: 'Municipal combination truck with certified triplex pump.' } },
+      { id: 'h4018', img: 'images/cat_desasolve.jpg', psi: '4,000 PSI', gpm: '18 GPM', es: { name: 'Hydro-Jetter 4000 PSI', badge: 'Nuevo', desc: 'Unidad compacta sobre remolque tándem para contratistas.' }, en: { name: 'Trailer Jetter 4000 PSI', badge: 'New', desc: 'Compact tandem-axle trailer jetter for contractors.' } },
+      { id: 'cctv', img: 'images/hero_inspection_camera.jpg', psi: 'IP68', gpm: '200 FT', es: { name: 'Cámara CCTV 200 ft', badge: 'Nuevo', desc: 'Cabezal autonivelante con sonda de 512 Hz integrada.' }, en: { name: 'CCTV Camera 200 ft', badge: 'New', desc: 'Self-leveling head with built-in 512 Hz sonde.' } },
+      { id: 'cono', img: 'images/cat_succion_cono.jpg', psi: '27" Hg', gpm: '3,200 CFM', es: { name: 'Succión Bajo Cono', badge: 'Reacondicionado', desc: 'Unidad ágil para pozos estrechos y zonas urbanas.' }, en: { name: 'Under-Cone Vacuum', badge: 'Refurbished', desc: 'Agile vacuum unit for narrow urban manholes.' } }
     ];
 
     const mState = { lang: 'es', sel: 'v311', quote: ['v311'] };

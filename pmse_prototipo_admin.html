@@ -106,15 +106,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
+  
+    /* Ajustes para pantallas de celular; no cambian la vista de escritorio. */
+    @media (max-width: 767px) {
+      #admin-shell { flex-direction: column; }
+      #admin-shell > aside { width: 100% !important; min-height: 0 !important; gap: .75rem; border-right: 0 !important; }
+      #admin-shell > aside nav { flex-direction: row !important; flex-wrap: wrap; }
+      #admin-shell > main { min-width: 0; padding: 1rem !important; }
+      #admin-shell main section { min-width: 0; }
+      #admin-shell main section header, #admin-shell main .flex.justify-between { flex-wrap: wrap; gap: .75rem; }
+      #admin-shell .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #admin-shell .grid-cols-12, #admin-shell .grid-cols-2.gap-gutter-md { grid-template-columns: minmax(0, 1fr) !important; }
+      #admin-shell .grid > * { grid-column: auto !important; min-width: 0; }
+      #admin-shell main div:has(> table) { overflow-x: auto; }
+    }
   </style>
 </head>
-<body class="bg-surface-container-low text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-surface-container-low text-on-surface font-body min-h-screen flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- ADMIN AUTH VIEW -->
-  <div id="admin-login-screen" hidden class="w-full min-h-[1024px] bg-carbon-deep text-on-carbony flex items-center justify-center p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div id="admin-login-screen" hidden class="w-full min-h-screen bg-carbon-deep text-on-carbony flex items-center justify-center p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <div class="w-full max-w-md bg-surface text-on-surface border border-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkGIwQvaFdtjyiCU4i8eJk_HaO5T-fp48A2dsHclmwOhj6zUPX0GD0sUsyTgDLN84qsw2pb1fLaENDeZ96iW0g_KhX1hGy7p7dIM7uosj2tK-BsS4U96HGYmvwoJEmXuxokMxiZph11tbTO90nAp8V_0rV13TwCIDk_mKsLjYSiZXJRXeNLmB5KeJFeG1w7hjrHedH-mm-pPApVlFppxmI0LHXTkzftjVOPhnAUNKXmW7sWuo7GmthOHV8" alt="PMSE" class="h-9 w-auto object-contain">
+        <img src="images/logo_pmse.png" alt="PMSE" class="h-9 w-auto object-contain">
         <div role="group" aria-label="Idioma" class="inline-flex border border-outline rounded overflow-hidden">
           <button type="button" onclick="setALang(&#39;es&#39;)" id="login-es" class="px-2.5 py-1 bg-primary text-on-primary font-label text-label-sm uppercase">ES</button>
           <button type="button" onclick="setALang(&#39;en&#39;)" id="login-en" class="px-2.5 py-1 text-on-surface font-label text-label-sm uppercase">EN</button>
@@ -141,11 +155,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- ADMIN SHELL -->
-  <div id="admin-shell" class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <aside class="w-64 shrink-0 min-h-[1024px] bg-pure-black text-on-carbony flex flex-col justify-between p-gutter-md border-r-2 border-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div id="admin-shell" class="w-full min-h-screen flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-screen bg-pure-black text-on-carbony flex flex-col justify-between p-gutter-md border-r-2 border-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex flex-col gap-gutter-lg">
         <div class="bg-surface p-2 rounded flex items-center justify-center">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5WU0Yy7SfdGwfyl31T3sXIWE2B7cA-bRs5KN54vQ8ZGtYxLndQRZC1vL3N9NPBmriJjJpFx-Mn55P-pf92Ht806ZD-HrjKOWI_cnEy_Dpyv6qEcPzD35KuXAEou3CHiPdLj3P6rHFi_UrOBaYL_WUA18CQMMa00zY9dTuwurQlyFsIbeQqP-rCHRwekU8C29zi-eT4NO2fA6tSa-v4MKth_VWUN14pJsCjaGOXI4aiJy1aFzhfmN7L7af" alt="PMSE" class="h-9 w-auto object-contain">
+          <img src="images/logo_pmse.png" alt="PMSE" class="h-9 w-auto object-contain">
         </div>
         <nav aria-label="Menú Admin" class="flex flex-col gap-1 font-label text-label-lg uppercase tracking-wider">
           <button type="button" onclick="aNav(&#39;dashboard&#39;)" data-anav="dashboard" class="anav-btn text-left px-3 py-2.5 bg-primary text-on-primary rounded" data-ai18n="nav.dash">Dashboard</button>
@@ -307,9 +321,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     ];
 
     const SLIDES_ADM = [
-      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsB-M-24mgBugtm8CrOGfQQVPeU8Udr453yb69eUd-VUnKcTqTQbHccZc4pWc5q5NjVnWt9gAiQcdCL7meESYNaP7nOCLru0qJmk8kbridai4LCYo6226dT6TFq5v0hy6oJW810TaAj9wGpzrBXYByaCB14P72Bn0q4wgqhfvT13dQ0nguJfbcp5P44_Rmwfd_V-FX5Dmmy9GbMuS7s6PCUxXEs6Zon53sKKiRUqGgG6hrsu4hbjWM7wMwPg', es: 'Equipos de drenaje, limpieza e inspección', en: 'Drainage, Sewer Cleaning & Inspection', active: true },
-      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn', es: 'Cámaras CCTV y diagnóstico de líneas', en: 'CCTV Inspection & Line Diagnostics', active: true },
-      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrAD-JpO5q6iSCxhPz5OJgxtO6nziTM891Wy8v_cBiImEnySsdVysw5oJAEVCBFx-4xFdn-eW2LTP3WxSnoL7r6DYhCXiZZ1ltYoOWooNsAgEk8A8gnGVqyKg40sHBkJz_DSpfEi7GbbNb8p7kNwM24CvgKwtM5-LlTaBHNihxJS7P9NlWlO57aUN6GfQ8kQu5M-OHLVIFq9uPtnVw_g8Cfu0BT-9syB7CSnaPIUU3jCBZwWmrJY9Izk', es: 'Taller certificado y refacciones en patio', en: 'Certified Service Shop & In-Stock Parts', active: false }
+      { img: 'images/hero_vactor_truck.jpg', es: 'Equipos de drenaje, limpieza e inspección', en: 'Drainage, Sewer Cleaning & Inspection', active: true },
+      { img: 'images/hero_inspection_camera.jpg', es: 'Cámaras CCTV y diagnóstico de líneas', en: 'CCTV Inspection & Line Diagnostics', active: true },
+      { img: 'images/workshop_pmse.jpg', es: 'Taller certificado y refacciones en patio', en: 'Certified Service Shop & In-Stock Parts', active: false }
     ];
 
     const SECTIONS_ADM = [
