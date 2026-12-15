@@ -1,0 +1,477 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMSE V3 · Prototipo Admin CMS (ES / EN)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'carbony': '#202020',
+        'on-carbony': '#FFFFFF',
+        'carbon-deep': '#181818',
+        'pure-black': '#000000',
+        'graphite': '#494949',
+        'ash': '#969696',
+        'primary': '#8A5A7E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#64385A',
+        'primary-container': '#FDECF5',
+        'on-primary-container': '#320C2C',
+        'secondary': '#B5B94B',
+        'on-secondary': '#202020',
+        'secondary-hover': '#92962B',
+        'secondary-container': '#F9FFE8',
+        'on-secondary-container': '#1C1D00',
+        'surface': '#FFFFFF',
+        'on-surface': '#202020',
+        'on-surface-variant': '#58585A',
+        'surface-container-low': '#F6F5F7',
+        'surface-container': '#ECEAEF',
+        'surface-container-high': '#E0DCE3',
+        'outline': '#7D747B',
+        'outline-variant': '#D4CDD2',
+        'success': '#2E6B34',
+        'on-success': '#FFFFFF',
+        'success-container': '#E7F4E8',
+        'on-success-container': '#163819',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#472C00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '6px',
+        'gutter-sm': '12px',
+        'gutter-md': '20px',
+        'gutter-lg': '28px',
+        'gutter-xl': '40px',
+        'section': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '72px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['34px', { lineHeight: '36px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ADMIN AUTH VIEW -->
+  <div id="admin-login-screen" hidden class="w-full min-h-[1024px] bg-carbon-deep text-on-carbony flex items-center justify-center p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md bg-surface text-on-surface border border-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkGIwQvaFdtjyiCU4i8eJk_HaO5T-fp48A2dsHclmwOhj6zUPX0GD0sUsyTgDLN84qsw2pb1fLaENDeZ96iW0g_KhX1hGy7p7dIM7uosj2tK-BsS4U96HGYmvwoJEmXuxokMxiZph11tbTO90nAp8V_0rV13TwCIDk_mKsLjYSiZXJRXeNLmB5KeJFeG1w7hjrHedH-mm-pPApVlFppxmI0LHXTkzftjVOPhnAUNKXmW7sWuo7GmthOHV8" alt="PMSE" class="h-9 w-auto object-contain">
+        <div role="group" aria-label="Idioma" class="inline-flex border border-outline rounded overflow-hidden">
+          <button type="button" onclick="setALang(&#39;es&#39;)" id="login-es" class="px-2.5 py-1 bg-primary text-on-primary font-label text-label-sm uppercase">ES</button>
+          <button type="button" onclick="setALang(&#39;en&#39;)" id="login-en" class="px-2.5 py-1 text-on-surface font-label text-label-sm uppercase">EN</button>
+        </div>
+      </div>
+      <div>
+        <h1 class="font-display text-headline-lg uppercase text-on-surface" data-ai18n="login.title">Portal Administrativo PMSE</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-ai18n="login.sub">Gestión bilingüe de catálogo, carrusel y cotizaciones.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); toggleLogin(false);" class="flex flex-col gap-gutter-sm">
+        <div>
+          <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1" data-ai18n="login.email">Correo corporativo</label>
+          <input type="email" value="adalberto@pmse-gardena.com" class="w-full rounded border-outline px-3 py-2 font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div>
+          <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1" data-ai18n="login.pass">Contraseña</label>
+          <input type="password" value="••••••••••••" class="w-full rounded border-outline px-3 py-2 font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <button type="submit" class="w-full py-3 bg-secondary text-on-secondary rounded font-label text-label-lg uppercase tracking-wider hover:bg-secondary-hover transition-colors duration-state-change" data-ai18n="login.btn">
+          Iniciar sesión →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN SHELL -->
+  <div id="admin-shell" class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-pure-black text-on-carbony flex flex-col justify-between p-gutter-md border-r-2 border-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="bg-surface p-2 rounded flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5WU0Yy7SfdGwfyl31T3sXIWE2B7cA-bRs5KN54vQ8ZGtYxLndQRZC1vL3N9NPBmriJjJpFx-Mn55P-pf92Ht806ZD-HrjKOWI_cnEy_Dpyv6qEcPzD35KuXAEou3CHiPdLj3P6rHFi_UrOBaYL_WUA18CQMMa00zY9dTuwurQlyFsIbeQqP-rCHRwekU8C29zi-eT4NO2fA6tSa-v4MKth_VWUN14pJsCjaGOXI4aiJy1aFzhfmN7L7af" alt="PMSE" class="h-9 w-auto object-contain">
+        </div>
+        <nav aria-label="Menú Admin" class="flex flex-col gap-1 font-label text-label-lg uppercase tracking-wider">
+          <button type="button" onclick="aNav(&#39;dashboard&#39;)" data-anav="dashboard" class="anav-btn text-left px-3 py-2.5 bg-primary text-on-primary rounded" data-ai18n="nav.dash">Dashboard</button>
+          <button type="button" onclick="aNav(&#39;products&#39;)" data-anav="products" class="anav-btn text-left px-3 py-2.5 text-on-carbony/80 hover:bg-carbony rounded" data-ai18n="nav.prod">Productos</button>
+          <button type="button" onclick="aNav(&#39;carousel&#39;)" data-anav="carousel" class="anav-btn text-left px-3 py-2.5 text-on-carbony/80 hover:bg-carbony rounded" data-ai18n="nav.car">Carrusel</button>
+          <button type="button" onclick="aNav(&#39;sections&#39;)" data-anav="sections" class="anav-btn text-left px-3 py-2.5 text-on-carbony/80 hover:bg-carbony rounded" data-ai18n="nav.sec">Secciones</button>
+          <button type="button" onclick="aNav(&#39;quotes&#39;)" data-anav="quotes" class="anav-btn text-left px-3 py-2.5 text-on-carbony/80 hover:bg-carbony rounded flex items-center justify-between">
+            <span data-ai18n="nav.quotes">Cotizaciones</span>
+            <span class="px-2 py-0.5 bg-secondary text-on-secondary rounded text-label-sm tabular-nums">3</span>
+          </button>
+        </nav>
+      </div>
+      <div class="border-t border-graphite pt-gutter-sm flex flex-col gap-2">
+        <span class="font-mono text-label-sm text-on-carbony/75">ADALBERTO MARTIN · ADMIN</span>
+        <button type="button" onclick="toggleLogin(true)" class="text-left font-label text-label-sm uppercase text-ash hover:text-on-carbony" data-ai18n="nav.logout">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Topbar with ES | EN toggle -->
+      <div class="bg-surface border border-outline-variant rounded px-gutter-md h-14 flex items-center justify-between">
+        <span id="a-breadcrumb" class="font-label text-label-sm uppercase text-on-surface-variant">Admin / Dashboard</span>
+        <div class="flex items-center gap-gutter-sm">
+          <div role="group" aria-label="Idioma del panel" class="inline-flex border border-outline rounded overflow-hidden">
+            <button type="button" id="a-es" onclick="setALang(&#39;es&#39;)" class="px-2.5 py-1 bg-primary text-on-primary font-label text-label-sm uppercase">ES</button>
+            <button type="button" id="a-en" onclick="setALang(&#39;en&#39;)" class="px-2.5 py-1 text-on-surface font-label text-label-sm uppercase">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="a-view-dashboard" class="flex flex-col gap-gutter-lg">
+        <header class="flex items-end justify-between border-b border-outline-variant pb-gutter-sm">
+          <h1 class="font-display text-headline-lg uppercase text-on-surface" data-ai18n="dash.title">Resumen operativo</h1>
+          <button type="button" onclick="aNav(&#39;products&#39;)" class="px-5 py-2.5 bg-secondary text-on-secondary rounded font-label text-label-sm uppercase" data-ai18n="dash.newProd">Editar producto →</button>
+        </header>
+
+        <div class="grid grid-cols-4 gap-gutter-md">
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-ai18n="kpi.1">Cotizaciones nuevas</span>
+            <p class="font-display text-display-md text-on-surface tabular-nums mt-1">05</p>
+            <span class="font-mono text-label-sm text-success" data-ai18n="kpi.1s">2 RECIBIDAS HOY</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-ai18n="kpi.2">Productos publicados</span>
+            <p class="font-display text-display-md text-on-surface tabular-nums mt-1">28</p>
+            <span class="font-mono text-label-sm text-warning" data-ai18n="kpi.2s">3 SIN EN</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-ai18n="kpi.3">Slides activos</span>
+            <p class="font-display text-display-md text-on-surface tabular-nums mt-1">03</p>
+            <span class="font-mono text-label-sm text-on-surface-variant" data-ai18n="kpi.3s">BILINGÜE ES/EN</span>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-ai18n="kpi.4">Tasa de cierre</span>
+            <p class="font-display text-display-md text-on-surface tabular-nums mt-1">34%</p>
+            <span class="font-mono text-label-sm text-on-surface-variant" data-ai18n="kpi.4s">30 DÍAS</span>
+          </article>
+        </div>
+
+        <section class="bg-surface border border-outline-variant rounded p-gutter-md">
+          <div class="flex justify-between items-center border-b border-outline-variant pb-2 mb-3">
+            <h2 class="font-headline text-title-lg uppercase" data-ai18n="dash.recent">Cotizaciones recientes</h2>
+            <button type="button" onclick="aNav(&#39;quotes&#39;)" class="font-label text-label-sm uppercase text-primary hover:underline" data-ai18n="dash.inbox">Ver bandeja →</button>
+          </div>
+          <div id="dash-quotes-table"></div>
+        </section>
+      </section>
+
+      <!-- ADMIN PRODUCTS EDITOR (BILINGUAL TABS) -->
+      <section id="a-view-products" hidden class="flex flex-col gap-gutter-md">
+        <header class="flex items-end justify-between border-b border-outline-variant pb-gutter-sm">
+          <h1 class="font-display text-headline-lg uppercase text-on-surface" data-ai18n="prod.title">Editor bilingüe de producto</h1>
+          <button type="button" onclick="document.getElementById(&#39;prod-saved&#39;).hidden=false;" class="px-5 py-2.5 bg-secondary text-on-secondary rounded font-label text-label-sm uppercase" data-ai18n="prod.save">Guardar cambios</button>
+        </header>
+        <div id="prod-saved" hidden class="bg-success-container text-on-success-container border border-success rounded p-3 font-body text-body-md" data-ai18n="prod.saved">
+          Cambios guardados en versión ES y EN.
+        </div>
+        <div class="bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex border-b border-outline-variant gap-4">
+            <button type="button" onclick="setProdLangTab(&#39;es&#39;)" id="ptab-es" class="pb-2 border-b-2 border-primary font-label text-label-sm uppercase text-primary">Contenido Español (ES)</button>
+            <button type="button" onclick="setProdLangTab(&#39;en&#39;)" id="ptab-en" class="pb-2 border-b-2 border-transparent font-label text-label-sm uppercase text-on-surface-variant">English Content (EN)</button>
+          </div>
+          <div id="ptab-body" class="grid grid-cols-2 gap-gutter-md"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN CAROUSEL -->
+      <section id="a-view-carousel" hidden class="flex flex-col gap-gutter-md">
+        <header class="border-b border-outline-variant pb-gutter-sm">
+          <h1 class="font-display text-headline-lg uppercase text-on-surface" data-ai18n="car.title">Editor de carrusel principal</h1>
+        </header>
+        <div id="car-list" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- ADMIN SECTIONS -->
+      <section id="a-view-sections" hidden class="flex flex-col gap-gutter-md">
+        <header class="border-b border-outline-variant pb-gutter-sm">
+          <h1 class="font-display text-headline-lg uppercase text-on-surface" data-ai18n="sec.title">Visibilidad de secciones públicas</h1>
+        </header>
+        <div id="sec-list" class="bg-surface border border-outline-variant rounded divide-y divide-outline-variant"></div>
+      </section>
+
+      <!-- ADMIN QUOTES INBOX -->
+      <section id="a-view-quotes" hidden class="flex flex-col gap-gutter-md">
+        <header class="flex items-end justify-between border-b border-outline-variant pb-gutter-sm">
+          <h1 class="font-display text-headline-lg uppercase text-on-surface" data-ai18n="quotes.title">Bandeja de cotizaciones</h1>
+          <select id="q-filter" onchange="renderQuotesInbox()" class="rounded border-outline bg-surface px-3 py-1.5 font-label text-label-sm uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all" data-ai18n="quotes.all">Todas</option>
+            <option value="new" data-ai18n="quotes.new">Nueva</option>
+            <option value="review" data-ai18n="quotes.review">En revisión</option>
+            <option value="quoted" data-ai18n="quotes.quoted">Cotizada</option>
+          </select>
+        </header>
+        <div class="grid grid-cols-12 gap-gutter-md">
+          <div id="inbox-list" class="col-span-7 bg-surface border border-outline-variant rounded p-gutter-md"></div>
+          <div id="inbox-detail" class="col-span-5 bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-3"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="71c4a5df64a4329b===../../images/hero_vactor_truck.jpg|||645913a93a40415c===../../images/hero_inspection_camera.jpg|||9c22822afa318573===../../images/workshop_pmse.jpg">
+    const AI18N = {
+      es: {
+        'login.title': 'Portal Administrativo PMSE', 'login.sub': 'Gestión bilingüe de catálogo, carrusel y cotizaciones.',
+        'login.email': 'Correo corporativo', 'login.pass': 'Contraseña', 'login.btn': 'Iniciar sesión →',
+        'nav.dash': 'Dashboard', 'nav.prod': 'Productos', 'nav.car': 'Carrusel', 'nav.sec': 'Secciones', 'nav.quotes': 'Cotizaciones', 'nav.logout': 'Cerrar sesión',
+        'dash.title': 'Resumen operativo', 'dash.newProd': 'Editar producto →', 'dash.recent': 'Cotizaciones recientes', 'dash.inbox': 'Ver bandeja →',
+        'kpi.1': 'Cotizaciones nuevas', 'kpi.1s': '2 RECIBIDAS HOY',
+        'kpi.2': 'Productos publicados', 'kpi.2s': '3 SIN EN',
+        'kpi.3': 'Slides activos', 'kpi.3s': 'BILINGÜE ES/EN',
+        'kpi.4': 'Tasa de cierre', 'kpi.4s': '30 DÍAS',
+        'prod.title': 'Editor bilingüe de producto', 'prod.save': 'Guardar cambios', 'prod.saved': 'Cambios guardados en versión ES y EN.',
+        'car.title': 'Editor de carrusel principal',
+        'sec.title': 'Visibilidad de secciones públicas',
+        'quotes.title': 'Bandeja de cotizaciones', 'quotes.all': 'Todas', 'quotes.new': 'Nueva', 'quotes.review': 'En revisión', 'quotes.quoted': 'Cotizada'
+      },
+      en: {
+        'login.title': 'PMSE Admin Portal', 'login.sub': 'Bilingual management for catalog, hero carousel, and quotes.',
+        'login.email': 'Corporate Email', 'login.pass': 'Password', 'login.btn': 'Sign in →',
+        'nav.dash': 'Dashboard', 'nav.prod': 'Products', 'nav.car': 'Carousel', 'nav.sec': 'Sections', 'nav.quotes': 'Quotes', 'nav.logout': 'Sign out',
+        'dash.title': 'Operations Overview', 'dash.newProd': 'Edit product →', 'dash.recent': 'Recent Quotes', 'dash.inbox': 'Open inbox →',
+        'kpi.1': 'New Quotes', 'kpi.1s': '2 RECEIVED TODAY',
+        'kpi.2': 'Published Products', 'kpi.2s': '3 MISSING EN',
+        'kpi.3': 'Active Slides', 'kpi.3s': 'BILINGUAL ES/EN',
+        'kpi.4': 'Close Rate', 'kpi.4s': '30 DAYS',
+        'prod.title': 'Bilingual Product Editor', 'prod.save': 'Save Changes', 'prod.saved': 'Changes saved to ES and EN versions.',
+        'car.title': 'Hero Carousel Editor',
+        'sec.title': 'Public Sections Visibility',
+        'quotes.title': 'Quotes Inbox', 'quotes.all': 'All', 'quotes.new': 'New', 'quotes.review': 'In Review', 'quotes.quoted': 'Quoted'
+      }
+    };
+
+    const QUOTES = [
+      { id: 'PMSE-2026-0148', client: 'Ciudad de Torrance', unit: 'Vac-Con V311HNA', status: 'new', phone: '310-618-5800' },
+      { id: 'PMSE-2026-0147', client: 'Pacific Drain Rooter', unit: 'Hydro-Jetter 4000 PSI', status: 'review', phone: '310-555-0192' },
+      { id: 'PMSE-2026-0146', client: 'J. Ramirez Plumbing', unit: 'Cámara CCTV 200 ft', status: 'quoted', phone: '562-555-0118' }
+    ];
+
+    const SLIDES_ADM = [
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsB-M-24mgBugtm8CrOGfQQVPeU8Udr453yb69eUd-VUnKcTqTQbHccZc4pWc5q5NjVnWt9gAiQcdCL7meESYNaP7nOCLru0qJmk8kbridai4LCYo6226dT6TFq5v0hy6oJW810TaAj9wGpzrBXYByaCB14P72Bn0q4wgqhfvT13dQ0nguJfbcp5P44_Rmwfd_V-FX5Dmmy9GbMuS7s6PCUxXEs6Zon53sKKiRUqGgG6hrsu4hbjWM7wMwPg', es: 'Equipos de drenaje, limpieza e inspección', en: 'Drainage, Sewer Cleaning & Inspection', active: true },
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn', es: 'Cámaras CCTV y diagnóstico de líneas', en: 'CCTV Inspection & Line Diagnostics', active: true },
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrAD-JpO5q6iSCxhPz5OJgxtO6nziTM891Wy8v_cBiImEnySsdVysw5oJAEVCBFx-4xFdn-eW2LTP3WxSnoL7r6DYhCXiZZ1ltYoOWooNsAgEk8A8gnGVqyKg40sHBkJz_DSpfEi7GbbNb8p7kNwM24CvgKwtM5-LlTaBHNihxJS7P9NlWlO57aUN6GfQ8kQu5M-OHLVIFq9uPtnVw_g8Cfu0BT-9syB7CSnaPIUU3jCBZwWmrJY9Izk', es: 'Taller certificado y refacciones en patio', en: 'Certified Service Shop & In-Stock Parts', active: false }
+    ];
+
+    const SECTIONS_ADM = [
+      { es: 'Carrusel Hero Principal', en: 'Main Hero Carousel', on: true },
+      { es: 'Franja de Confianza (4 Pilares)', en: 'Trust Strip (4 Pillars)', on: true },
+      { es: 'Líneas de Equipo (6 Categorías)', en: 'Equipment Lines (6 Categories)', on: true },
+      { es: 'Taller en Gardena, CA', en: 'Gardena, CA Service Shop', on: true }
+    ];
+
+    const aState = { lang: 'es', view: 'dashboard', prodTab: 'es', selQuote: 'PMSE-2026-0148' };
+
+    function setALang(lang) {
+      aState.lang = lang;
+      document.documentElement.lang = lang;
+      ['a-es', 'login-es'].forEach(id => {
+        document.getElementById(id).className = lang === 'es' ? 'px-2.5 py-1 bg-primary text-on-primary font-label text-label-sm uppercase' : 'px-2.5 py-1 text-on-surface font-label text-label-sm uppercase';
+      });
+      ['a-en', 'login-en'].forEach(id => {
+        document.getElementById(id).className = lang === 'en' ? 'px-2.5 py-1 bg-primary text-on-primary font-label text-label-sm uppercase' : 'px-2.5 py-1 text-on-surface font-label text-label-sm uppercase';
+      });
+      document.querySelectorAll('[data-ai18n]').forEach(el => {
+        const k = el.getAttribute('data-ai18n');
+        if (AI18N[lang][k]) el.textContent = AI18N[lang][k];
+      });
+      renderDashQuotes();
+      renderCarouselAdm();
+      renderSectionsAdm();
+      renderQuotesInbox();
+    }
+
+    function toggleLogin(showLogin) {
+      document.getElementById('admin-login-screen').hidden = !showLogin;
+      document.getElementById('admin-shell').hidden = showLogin;
+    }
+
+    function aNav(view) {
+      aState.view = view;
+      ['dashboard', 'products', 'carousel', 'sections', 'quotes'].forEach(v => {
+        document.getElementById('a-view-' + v).hidden = (v !== view);
+      });
+      document.querySelectorAll('.anav-btn').forEach(b => {
+        const active = b.getAttribute('data-anav') === view;
+        b.className = active
+          ? 'anav-btn text-left px-3 py-2.5 bg-primary text-on-primary rounded flex items-center justify-between'
+          : 'anav-btn text-left px-3 py-2.5 text-on-carbony/80 hover:bg-carbony rounded flex items-center justify-between';
+      });
+      document.getElementById('a-breadcrumb').textContent = `Admin / ${view.toUpperCase()}`;
+    }
+
+    function badgeHTML(status) {
+      const map = {
+        new: ['bg-primary-container text-on-primary-container', aState.lang === 'es' ? 'Nueva' : 'New'],
+        review: ['bg-secondary-container text-on-secondary-container', aState.lang === 'es' ? 'En revisión' : 'In Review'],
+        quoted: ['bg-success-container text-on-success-container', aState.lang === 'es' ? 'Cotizada' : 'Quoted']
+      };
+      const [cls, lbl] = map[status];
+      return `<span class="px-2 py-0.5 ${cls} rounded font-label text-label-sm uppercase">${lbl}</span>`;
+    }
+
+    function renderDashQuotes() {
+      document.getElementById('dash-quotes-table').innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead class="font-label text-label-sm uppercase text-on-surface-variant border-b border-outline-variant">
+            <tr><th class="py-2">Folio</th><th class="py-2">${aState.lang === 'es' ? 'Cliente' : 'Client'}</th><th class="py-2">${aState.lang === 'es' ? 'Estado' : 'Status'}</th></tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant font-body text-body-md">
+            ${QUOTES.map(q => `
+              <tr onclick="aState.selQuote='${q.id}'; aNav('quotes'); renderQuotesInbox();" class="cursor-pointer hover:bg-surface-container-low">
+                <td class="py-2.5 font-mono text-mono-md">${q.id}</td>
+                <td class="py-2.5">${q.client}</td>
+                <td class="py-2.5">${badgeHTML(q.status)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function setProdLangTab(t) {
+      aState.prodTab = t;
+      document.getElementById('ptab-es').className = t === 'es' ? 'pb-2 border-b-2 border-primary font-label text-label-sm uppercase text-primary' : 'pb-2 border-b-2 border-transparent font-label text-label-sm uppercase text-on-surface-variant';
+      document.getElementById('ptab-en').className = t === 'en' ? 'pb-2 border-b-2 border-primary font-label text-label-sm uppercase text-primary' : 'pb-2 border-b-2 border-transparent font-label text-label-sm uppercase text-on-surface-variant';
+      const isEs = t === 'es';
+      document.getElementById('ptab-body').innerHTML = `
+        <div>
+          <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1">${isEs ? 'Nombre del equipo (ES)' : 'Equipment Name (EN)'}</label>
+          <input type="text" value="${isEs ? 'Vac-Con V311HNA Combinado' : 'Vac-Con V311HNA Combination Truck'}" class="w-full rounded border-outline px-3 py-2 font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div>
+          <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1">SKU / PSI</label>
+          <input type="text" value="PMSE-V311 · 3,000 PSI" class="w-full rounded border-outline px-3 py-2 font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="col-span-2">
+          <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1">${isEs ? 'Descripción técnica (ES)' : 'Technical Summary (EN)'}</label>
+          <textarea rows="3" class="w-full rounded border-outline px-3 py-2 font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">${isEs ? 'Camión combinado municipal con bomba triplex certificada y pluma telescópica.' : 'Municipal combination truck with certified triplex pump and telescoping boom.'}</textarea>
+        </div>
+      `;
+    }
+
+    function renderCarouselAdm() {
+      document.getElementById('car-list').innerHTML = SLIDES_ADM.map((s, i) => `
+        <div class="bg-surface border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="${s.img}" alt="" class="w-24 h-16 object-cover rounded">
+            <div>
+              <p class="font-headline text-title-md uppercase text-on-surface">${s[aState.lang]}</p>
+              <span class="font-mono text-label-sm text-on-surface-variant">ES + EN</span>
+            </div>
+          </div>
+          <button type="button" onclick="SLIDES_ADM[${i}].active=!SLIDES_ADM[${i}].active; renderCarouselAdm();" class="px-3 py-1.5 rounded font-label text-label-sm uppercase ${s.active ? 'bg-success-container text-on-success-container' : 'bg-surface-container text-on-surface-variant'}">
+            ${s.active ? (aState.lang === 'es' ? 'Activo' : 'Active') : (aState.lang === 'es' ? 'Pausado' : 'Paused')}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderSectionsAdm() {
+      document.getElementById('sec-list').innerHTML = SECTIONS_ADM.map((s, i) => `
+        <div class="p-gutter-md flex items-center justify-between">
+          <span class="font-body text-body-lg text-on-surface">${s[aState.lang]}</span>
+          <button type="button" onclick="SECTIONS_ADM[${i}].on=!SECTIONS_ADM[${i}].on; renderSectionsAdm();" class="px-3 py-1.5 rounded font-label text-label-sm uppercase ${s.on ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant'}">
+            ${s.on ? (aState.lang === 'es' ? 'Visible' : 'Visible') : (aState.lang === 'es' ? 'Oculto' : 'Hidden')}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderQuotesInbox() {
+      const f = document.getElementById('q-filter').value;
+      const items = QUOTES.filter(q => f === 'all' || q.status === f);
+      document.getElementById('inbox-list').innerHTML = items.map(q => `
+        <button type="button" onclick="aState.selQuote='${q.id}'; renderQuotesInbox();" class="w-full text-left p-3 rounded border mb-2 flex items-center justify-between ${aState.selQuote === q.id ? 'border-primary bg-surface-container-low' : 'border-outline-variant bg-surface'}">
+          <div>
+            <span class="font-mono text-mono-md">${q.id}</span>
+            <p class="font-body text-body-md font-medium">${q.client}</p>
+          </div>
+          ${badgeHTML(q.status)}
+        </button>
+      `).join('');
+
+      const sel = QUOTES.find(q => q.id === aState.selQuote) || QUOTES[0];
+      document.getElementById('inbox-detail').innerHTML = `
+        <span class="font-mono text-mono-md text-primary">${sel.id}</span>
+        <h2 class="font-headline text-title-lg uppercase">${sel.client}</h2>
+        <p class="font-body text-body-md text-on-surface-variant">${sel.unit} · ${sel.phone}</p>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="updateQStatus('${sel.id}','review')" class="px-3 py-1.5 border border-outline rounded font-label text-label-sm uppercase">${aState.lang === 'es' ? 'En revisión' : 'In Review'}</button>
+          <button type="button" onclick="updateQStatus('${sel.id}','quoted')" class="px-3 py-1.5 bg-secondary text-on-secondary rounded font-label text-label-sm uppercase">${aState.lang === 'es' ? 'Marcar cotizada' : 'Mark Quoted'}</button>
+        </div>
+      `;
+    }
+
+    function updateQStatus(id, st) {
+      const q = QUOTES.find(x => x.id === id);
+      if (q) q.status = st;
+      renderDashQuotes();
+      renderQuotesInbox();
+    }
+
+    setALang('es');
+    setProdLangTab('es');
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1033 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMSE V3 · Prototipo Web Público (ES / EN)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'carbony': '#202020',
+        'on-carbony': '#FFFFFF',
+        'carbon-deep': '#181818',
+        'pure-black': '#000000',
+        'graphite': '#494949',
+        'ash': '#969696',
+        'primary': '#8A5A7E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#64385A',
+        'primary-container': '#FDECF5',
+        'on-primary-container': '#320C2C',
+        'secondary': '#B5B94B',
+        'on-secondary': '#202020',
+        'secondary-hover': '#92962B',
+        'secondary-container': '#F9FFE8',
+        'on-secondary-container': '#1C1D00',
+        'surface': '#FFFFFF',
+        'on-surface': '#202020',
+        'on-surface-variant': '#58585A',
+        'surface-container-low': '#F6F5F7',
+        'surface-container': '#ECEAEF',
+        'surface-container-high': '#E0DCE3',
+        'outline': '#7D747B',
+        'outline-variant': '#D4CDD2',
+        'success': '#2E6B34',
+        'on-success': '#FFFFFF',
+        'success-container': '#E7F4E8',
+        'on-success-container': '#163819',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#472C00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '6px',
+        'gutter-sm': '12px',
+        'gutter-md': '20px',
+        'gutter-lg': '28px',
+        'gutter-xl': '40px',
+        'section': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '72px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['34px', { lineHeight: '36px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Header -->
+  <header class="sticky top-0 z-40 bg-carbon-deep text-on-carbony h-16 border-t-2 border-primary">
+    <div class="max-w-7xl mx-auto px-page-margin h-full flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="navigate(&#39;home&#39;)" class="bg-surface px-2.5 py-1 rounded flex items-center cursor-pointer">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkGIwQvaFdtjyiCU4i8eJk_HaO5T-fp48A2dsHclmwOhj6zUPX0GD0sUsyTgDLN84qsw2pb1fLaENDeZ96iW0g_KhX1hGy7p7dIM7uosj2tK-BsS4U96HGYmvwoJEmXuxokMxiZph11tbTO90nAp8V_0rV13TwCIDk_mKsLjYSiZXJRXeNLmB5KeJFeG1w7hjrHedH-mm-pPApVlFppxmI0LHXTkzftjVOPhnAUNKXmW7sWuo7GmthOHV8" alt="PMSE" class="h-8 w-auto object-contain">
+        </button>
+        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-md font-label text-label-sm uppercase tracking-wider">
+          <button type="button" onclick="navigate(&#39;home&#39;)" data-nav="home" class="nav-link text-on-carbony hover:text-secondary transition-colors duration-state-change" data-i18n="nav.home">Inicio</button>
+          <button type="button" onclick="navigate(&#39;catalog&#39;)" data-nav="catalog" class="nav-link text-on-carbony/80 hover:text-secondary transition-colors duration-state-change" data-i18n="nav.catalog">Catálogo</button>
+          <button type="button" onclick="navigate(&#39;detail&#39;)" data-nav="detail" class="nav-link text-on-carbony/80 hover:text-secondary transition-colors duration-state-change" data-i18n="nav.featured">Equipo destacado</button>
+          <button type="button" onclick="navigate(&#39;contact&#39;)" data-nav="contact" class="nav-link text-on-carbony/80 hover:text-secondary transition-colors duration-state-change" data-i18n="nav.contact">Contacto</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div role="group" aria-label="Idioma / Language" class="inline-flex border border-graphite rounded overflow-hidden">
+          <button type="button" id="btn-lang-es" onclick="setLang(&#39;es&#39;)" class="px-2.5 py-1 bg-primary text-on-primary font-label text-label-sm uppercase transition-colors duration-state-change">ES</button>
+          <button type="button" id="btn-lang-en" onclick="setLang(&#39;en&#39;)" class="px-2.5 py-1 text-on-carbony/80 hover:text-on-carbony font-label text-label-sm uppercase transition-colors duration-state-change">EN</button>
+        </div>
+        <a href="tel:3104007911" class="font-mono text-mono-md text-on-carbony/90 hover:text-secondary tabular-nums px-2">310-400-7911</a>
+        <button type="button" onclick="navigate(&#39;quote&#39;)" class="px-5 py-2.5 bg-secondary text-on-secondary rounded font-label text-label-sm uppercase tracking-wider hover:bg-secondary-hover transition-colors duration-state-change inline-flex items-center gap-2">
+          <span id="header-quote-label">Cotizar (2)</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Toast -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 bg-pure-black text-on-carbony border border-secondary rounded px-gutter-md py-gutter-sm flex items-center gap-3">
+    <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" class="font-body text-body-md">Agregado a cotización</span>
+  </div>
+
+  <!-- VIEW 1: HOME -->
+  <main id="view-home" class="flex-1">
+    <!-- Hero Carousel -->
+    <section aria-label="Presentación principal" class="relative w-full bg-carbony text-on-carbony h-[580px] overflow-hidden">
+      <img id="hero-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDsB-M-24mgBugtm8CrOGfQQVPeU8Udr453yb69eUd-VUnKcTqTQbHccZc4pWc5q5NjVnWt9gAiQcdCL7meESYNaP7nOCLru0qJmk8kbridai4LCYo6226dT6TFq5v0hy6oJW810TaAj9wGpzrBXYByaCB14P72Bn0q4wgqhfvT13dQ0nguJfbcp5P44_Rmwfd_V-FX5Dmmy9GbMuS7s6PCUxXEs6Zon53sKKiRUqGgG6hrsu4hbjWM7wMwPg" alt="Camión combinado municipal Vactor en patio PMSE" class="w-full h-full object-cover opacity-75">
+      <div class="absolute inset-0 bg-gradient-to-t from-pure-black via-carbony/85 to-carbony/50"></div>
+
+      <div class="absolute inset-0 max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col justify-end">
+        <div class="max-w-3xl flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-3">
+            <svg width="32" height="18" viewBox="0 0 36 20" fill="none" aria-hidden="true">
+              <ellipse cx="14" cy="9" rx="12" ry="7" fill="#8A5A7E"></ellipse>
+              <ellipse cx="22" cy="11" rx="12" ry="7" fill="#FFFFFF" stroke="#8A5A7E" stroke-width="1.5"></ellipse>
+              <ellipse cx="22" cy="11" rx="9" ry="4.5" fill="none" stroke="#8A5A7E" stroke-width="1.2" stroke-dasharray="3 2"></ellipse>
+            </svg>
+            <span id="hero-kicker" class="font-label text-label-sm uppercase tracking-widest text-on-carbony">
+              Gardena, California · Plumber Municipal Sewer Equipment, Inc.
+            </span>
+          </div>
+
+          <h1 id="hero-title" class="font-display text-display-lg uppercase text-on-carbony" data-design-text-token="display-lg">
+            Equipos de drenaje, limpieza e inspección
+          </h1>
+
+          <p id="hero-desc" class="font-body text-body-lg text-on-carbony/90 max-w-xl">
+            Venta de maquinaria pesada, refacciones y servicio técnico certificado para municipios, contratistas y plomeros.
+          </p>
+
+          <div class="flex items-center gap-gutter-md pt-gutter-xs">
+            <button type="button" onclick="navigate(&#39;quote&#39;)" class="px-6 py-3.5 bg-secondary text-on-secondary rounded font-label text-label-lg uppercase tracking-wider hover:bg-secondary-hover transition-colors duration-state-change inline-flex items-center gap-3">
+              <span data-i18n="hero.ctaPrimary">Solicitar cotización</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+            <button type="button" onclick="navigate(&#39;catalog&#39;)" class="px-6 py-3.5 border border-ash rounded text-on-carbony font-label text-label-lg uppercase tracking-wider hover:border-on-carbony transition-colors duration-state-change" data-i18n="hero.ctaSecondary">
+              Explorar catálogo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="absolute bottom-8 right-8 flex items-center gap-4">
+        <div class="flex items-center gap-2" role="tablist" aria-label="Diapositivas">
+          <button type="button" onclick="setSlide(0)" id="pip-0" aria-label="Slide 1" class="w-10 h-1.5 bg-secondary rounded-sm transition-colors duration-state-change"></button>
+          <button type="button" onclick="setSlide(1)" id="pip-1" aria-label="Slide 2" class="w-10 h-1.5 bg-on-carbony/35 hover:bg-on-carbony/75 rounded-sm transition-colors duration-state-change"></button>
+          <button type="button" onclick="setSlide(2)" id="pip-2" aria-label="Slide 3" class="w-10 h-1.5 bg-on-carbony/35 hover:bg-on-carbony/75 rounded-sm transition-colors duration-state-change"></button>
+        </div>
+        <button type="button" onclick="nextSlide()" aria-label="Siguiente slide" class="w-9 h-9 border border-on-carbony/70 rounded text-on-carbony flex items-center justify-center hover:border-on-carbony">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="bg-pure-black text-on-carbony border-t border-graphite">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-4 divide-x divide-graphite">
+        <div class="py-gutter-md pr-gutter-md">
+          <span class="font-label text-label-sm uppercase text-secondary" data-i18n="trust.1.k">01 · Maquinaria</span>
+          <p class="font-label text-label-lg uppercase text-on-carbony mt-1" data-i18n="trust.1.v">Venta nuevo y reacondicionado</p>
+        </div>
+        <div class="py-gutter-md px-gutter-md">
+          <span class="font-label text-label-sm uppercase text-secondary" data-i18n="trust.2.k">02 · Taller Gardena</span>
+          <p class="font-label text-label-lg uppercase text-on-carbony mt-1" data-i18n="trust.2.v">Servicio técnico especializado</p>
+        </div>
+        <div class="py-gutter-md px-gutter-md">
+          <span class="font-label text-label-sm uppercase text-secondary" data-i18n="trust.3.k">03 · Inventario</span>
+          <p class="font-label text-label-lg uppercase text-on-carbony mt-1" data-i18n="trust.3.v">Partes, boquillas y mangueras</p>
+        </div>
+        <div class="py-gutter-md pl-gutter-md">
+          <span class="font-label text-label-sm uppercase text-secondary" data-i18n="trust.4.k">04 · Ingeniería</span>
+          <p class="font-label text-label-lg uppercase text-on-carbony mt-1" data-i18n="trust.4.v">Asesoría en presión y caudal</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Categories -->
+    <section class="bg-surface text-on-surface py-section">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between border-b border-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-display text-display-md uppercase text-on-surface" data-i18n="home.catHeading">Líneas de equipo</h2>
+            <div class="flex items-center gap-1 h-1.5 w-64" aria-hidden="true">
+              <div class="h-full w-28 bg-primary rounded-sm"></div>
+              <div class="h-full w-3 bg-secondary rounded-sm"></div>
+              <div class="h-full w-2 bg-secondary/80 rounded-sm"></div>
+              <div class="h-full w-1.5 bg-secondary/50 rounded-sm"></div>
+            </div>
+          </div>
+          <button type="button" onclick="openCatalogFilter(&#39;all&#39;)" class="font-label text-label-sm uppercase tracking-wider text-primary hover:text-primary-hover inline-flex items-center gap-2">
+            <span data-i18n="home.catLink">Explorar catálogo completo</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+        <div id="home-categories-grid" class="grid grid-cols-3 gap-gutter-md"></div>
+      </div>
+    </section>
+
+    <!-- Featured Yard Units -->
+    <section class="bg-surface-container-low text-on-surface py-section border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex items-end justify-between">
+          <div>
+            <span class="font-label text-label-sm uppercase text-primary" data-i18n="home.yardKicker">Disponibilidad inmediata en Gardena, CA</span>
+            <h2 class="font-display text-display-md uppercase text-on-surface mt-1" data-i18n="home.yardHeading">Unidades destacadas en patio</h2>
+          </div>
+          <button type="button" onclick="openCatalogFilter(&#39;all&#39;)" class="px-4 py-2.5 border border-outline bg-surface rounded font-label text-label-sm uppercase hover:border-primary transition-colors duration-state-change" data-i18n="home.yardAll">
+            Ver todas las unidades
+          </button>
+        </div>
+
+        <div id="home-featured-grid" class="grid grid-cols-3 gap-gutter-md items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- Workshop & About -->
+    <section class="bg-carbony text-on-carbony py-section">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-6">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAD-JpO5q6iSCxhPz5OJgxtO6nziTM891Wy8v_cBiImEnySsdVysw5oJAEVCBFx-4xFdn-eW2LTP3WxSnoL7r6DYhCXiZZ1ltYoOWooNsAgEk8A8gnGVqyKg40sHBkJz_DSpfEi7GbbNb8p7kNwM24CvgKwtM5-LlTaBHNihxJS7P9NlWlO57aUN6GfQ8kQu5M-OHLVIFq9uPtnVw_g8Cfu0BT-9syB7CSnaPIUU3jCBZwWmrJY9Izk" alt="Taller técnico PMSE en Gardena California" class="w-full h-80 object-cover rounded border border-graphite">
+        </div>
+        <div class="col-span-6 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-i18n="workshop.kicker">Soporte técnico e ingeniería</span>
+          <h2 class="font-display text-display-md uppercase text-on-carbony" data-i18n="workshop.title">Taller propio en Gardena, CA</h2>
+          <p class="font-body text-body-lg text-on-carbony/85" data-i18n="workshop.desc">
+            Reconstrucción de bombas de alta presión, calibración de sopladores de vacío, pruebas hidráulicas y despacho de refacciones originales para flotas municipales y contratistas.
+          </p>
+          <div class="flex items-center gap-gutter-md pt-gutter-xs">
+            <button type="button" onclick="navigate(&#39;contact&#39;)" class="px-6 py-3 bg-secondary text-on-secondary rounded font-label text-label-sm uppercase tracking-wider hover:bg-secondary-hover transition-colors duration-state-change" data-i18n="workshop.cta">
+              Agendar cita en taller
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: CATALOG -->
+  <main id="view-catalog" hidden class="flex-1 bg-surface-container-low py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+      <div class="flex items-end justify-between border-b border-outline-variant pb-gutter-md">
+        <div>
+          <span class="font-label text-label-sm uppercase text-primary" data-i18n="cat.kicker">Inventario PMSE · Gardena, CA</span>
+          <h1 class="font-display text-display-md uppercase text-on-surface mt-1" data-i18n="cat.title">Catálogo de maquinaria y partes</h1>
+        </div>
+        <span id="catalog-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums">6 unidades</span>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div id="cat-pills" class="flex flex-wrap items-center gap-2"></div>
+        <div class="flex items-center gap-gutter-sm">
+          <select id="filter-condition" onchange="renderCatalog()" aria-label="Condición" class="rounded border-outline bg-surface font-body text-body-md text-on-surface px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all" data-i18n="cat.condAll">Condición: Todas</option>
+            <option value="new" data-i18n="cat.condNew">Nuevo</option>
+            <option value="refurb" data-i18n="cat.condRefurb">Reacondicionado</option>
+          </select>
+          <div class="relative">
+            <input id="filter-search" type="text" oninput="renderCatalog()" placeholder="Buscar modelo, PSI, marca..." class="w-64 rounded border-outline bg-surface font-body text-body-md text-on-surface pl-9 pr-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md absolute left-2.5 top-2.5" aria-hidden="true">search</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div id="catalog-grid" class="grid grid-cols-3 gap-gutter-md items-stretch"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: PRODUCT DETAIL -->
+  <main id="view-detail" hidden class="flex-1 bg-surface py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-2 font-label text-label-sm uppercase text-on-surface-variant">
+        <button type="button" onclick="navigate(&#39;catalog&#39;)" class="text-primary hover:underline inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          <span data-i18n="detail.back">Volver al catálogo</span>
+        </button>
+        <span>/</span>
+        <span id="detail-breadcrumb" class="text-on-surface">Vac-Con V311HNA</span>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+        <!-- Gallery -->
+        <div class="col-span-7 flex flex-col gap-gutter-sm">
+          <div class="h-[420px] bg-carbony rounded overflow-hidden border border-outline-variant">
+            <img id="detail-main-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAoPpcM0Qgj6uS5Wnsz-iv3ABrSPNX2fpYjvvI3tZBsxmhU_5WviRO5HvPNA4kLKsxzgNpcU4sQSC5tKYp4kHEkFMDSqT7viQTlLw7qtEzMWuym_AppJnXI8S9dtRLyzNVI3gYlUEDcsTSZ7puIWlJrdQuQZg9iQdz_wb1Tr7Fwzla8pfB31DLs8nrhh9J40-LUGPwb1OSa5oldZNNL8iJwv_6-Q9UiCk3PPnoMkoQau_ANg9c" alt="Equipo PMSE" class="w-full h-full object-cover">
+          </div>
+          <div id="detail-thumbs" class="grid grid-cols-3 gap-gutter-sm"></div>
+        </div>
+
+        <!-- Specs & Action -->
+        <div class="col-span-5 flex flex-col gap-gutter-md bg-surface-container-low border border-outline-variant rounded p-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span id="detail-badge" class="px-2.5 py-1 bg-primary-container text-on-primary-container rounded font-label text-label-sm uppercase">Reacondicionado</span>
+            <span id="detail-sku" class="font-mono text-mono-md text-on-surface-variant tabular-nums">SKU: PMSE-V311</span>
+          </div>
+
+          <h1 id="detail-title" class="font-display text-headline-lg uppercase text-on-surface">Vac-Con V311HNA Combinado</h1>
+          <p id="detail-summary" class="font-body text-body-md text-on-surface-variant"></p>
+
+          <div id="detail-kpis" class="grid grid-cols-2 gap-gutter-sm border-y border-outline-variant py-gutter-md"></div>
+
+          <!-- Spec Tabs -->
+          <div>
+            <div class="flex border-b border-outline-variant gap-4" role="tablist">
+              <button type="button" onclick="setDetailTab(&#39;specs&#39;)" id="tab-specs" class="pb-2 border-b-2 border-primary font-label text-label-sm uppercase text-primary" data-i18n="detail.tabSpecs">Especificaciones</button>
+              <button type="button" onclick="setDetailTab(&#39;apps&#39;)" id="tab-apps" class="pb-2 border-b-2 border-transparent font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface" data-i18n="detail.tabApps">Aplicaciones</button>
+              <button type="button" onclick="setDetailTab(&#39;incl&#39;)" id="tab-incl" class="pb-2 border-b-2 border-transparent font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface" data-i18n="detail.tabIncl">Incluye</button>
+            </div>
+            <ul id="detail-tab-content" class="pt-gutter-sm flex flex-col gap-1.5 font-body text-body-md text-on-surface"></ul>
+          </div>
+
+          <button type="button" onclick="addCurrentToQuote()" class="w-full py-3.5 bg-secondary text-on-secondary rounded font-label text-label-lg uppercase tracking-wider hover:bg-secondary-hover transition-colors duration-state-change inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+            <span data-i18n="detail.addQuote">Agregar a cotización</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 4: QUOTE REQUEST -->
+  <main id="view-quote" hidden class="flex-1 bg-surface-container-low py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+      <div class="border-b border-outline-variant pb-gutter-md">
+        <span class="font-label text-label-sm uppercase text-primary" data-i18n="quote.kicker">Solicitud B2B sin compromiso</span>
+        <h1 class="font-display text-display-md uppercase text-on-surface mt-1" data-i18n="quote.title">Presupuesto y cotización</h1>
+      </div>
+
+      <div id="quote-success" hidden class="bg-success-container text-on-success-container border border-success rounded p-gutter-lg flex items-center justify-between">
+        <div>
+          <span class="font-mono text-mono-md uppercase">FOLIO: PMSE-2026-0149</span>
+          <h2 class="font-headline text-headline-md uppercase mt-1" data-i18n="quote.successTitle">Solicitud enviada al equipo comercial</h2>
+          <p class="font-body text-body-md mt-1" data-i18n="quote.successDesc">Un especialista de PMSE en Gardena responderá en menos de 24 horas hábiles.</p>
+        </div>
+        <button type="button" onclick="resetQuoteForm()" class="px-4 py-2 bg-surface text-on-surface border border-outline rounded font-label text-label-sm uppercase" data-i18n="quote.newBtn">Nueva solicitud</button>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+        <section class="col-span-5 bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+            <h2 class="font-headline text-title-lg uppercase" data-i18n="quote.listTitle">Equipos seleccionados</h2>
+            <button type="button" onclick="navigate(&#39;catalog&#39;)" class="font-label text-label-sm uppercase text-primary hover:underline" data-i18n="quote.addMore">+ Agregar equipo</button>
+          </div>
+          <div id="quote-items-list" class="flex flex-col gap-gutter-sm"></div>
+        </section>
+
+        <form onsubmit="submitQuote(event)" class="col-span-7 bg-surface border border-outline-variant rounded p-gutter-lg grid grid-cols-2 gap-gutter-md">
+          <div>
+            <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1" data-i18n="form.name">Nombre completo *</label>
+            <input type="text" required value="Roberto Mendoza" class="w-full rounded border-outline bg-surface font-body text-body-md px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1" data-i18n="form.company">Empresa / Municipio *</label>
+            <input type="text" required value="Obras Públicas del Pacífico" class="w-full rounded border-outline bg-surface font-body text-body-md px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1" data-i18n="form.phone">Teléfono *</label>
+            <input type="tel" required value="310-555-0194" class="w-full rounded border-outline bg-surface font-mono text-mono-md px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1" data-i18n="form.email">Correo electrónico *</label>
+            <input type="email" required value="compras@obraspacifico.mx" class="w-full rounded border-outline bg-surface font-body text-body-md px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="col-span-2">
+            <label class="block font-label text-label-sm uppercase text-on-surface-variant mb-1" data-i18n="form.notes">Notas técnicas o requerimientos de entrega</label>
+            <textarea rows="3" id="quote-notes" class="w-full rounded border-outline bg-surface font-body text-body-md px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+          <div class="col-span-2 flex justify-end">
+            <button type="submit" class="px-6 py-3 bg-secondary text-on-secondary rounded font-label text-label-lg uppercase tracking-wider hover:bg-secondary-hover transition-colors duration-state-change" data-i18n="quote.submit">
+              Enviar solicitud de cotización
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 5: CONTACT -->
+  <main id="view-contact" hidden class="flex-1 bg-surface py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-5 flex flex-col gap-gutter-md">
+        <span class="font-label text-label-sm uppercase text-primary" data-i18n="contact.kicker">Atención directa en patio</span>
+        <h1 class="font-display text-display-md uppercase text-on-surface" data-i18n="contact.title">Contacto y ubicación</h1>
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-i18n="contact.addrLabel">Patio y Taller</span>
+            <p class="font-body text-body-lg text-on-surface font-medium">14820 S. Avalon Blvd, Gardena, CA 90248</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-i18n="contact.phoneLabel">Teléfono directo</span>
+            <p class="font-mono text-title-md text-primary tabular-nums">310-400-7911</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant" data-i18n="contact.hoursLabel">Horario</span>
+            <p class="font-body text-body-md text-on-surface" data-i18n="contact.hoursVal">Lunes a Viernes · 7:30 AM – 5:00 PM PST</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-7 bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md uppercase" data-i18n="contact.formTitle">Enviar mensaje técnico</h2>
+        <div id="contact-sent" hidden class="bg-success-container text-on-success-container border border-success rounded p-3 font-body text-body-md" data-i18n="contact.sentMsg">
+          Mensaje recibido. Nuestro taller responderá a la brevedad.
+        </div>
+        <form onsubmit="event.preventDefault(); document.getElementById(&#39;contact-sent&#39;).hidden=false;" class="grid grid-cols-2 gap-gutter-md">
+          <input type="text" required id="c-name" placeholder="Nombre" class="rounded border-outline bg-surface px-3 py-2 font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <input type="email" required id="c-email" placeholder="Correo electrónico" class="rounded border-outline bg-surface px-3 py-2 font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <textarea rows="4" required id="c-msg" placeholder="Consulta sobre equipos, refacciones o servicio en taller..." class="col-span-2 rounded border-outline bg-surface px-3 py-2 font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          <div class="col-span-2 flex justify-end">
+            <button type="submit" class="px-6 py-3 bg-primary text-on-primary rounded font-label text-label-sm uppercase tracking-wider hover:bg-primary-hover transition-colors duration-state-change" data-i18n="contact.send">Enviar mensaje</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-pure-black text-on-carbony border-t border-graphite py-gutter-lg">
+    <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between">
+      <span class="font-body text-body-md text-on-carbony/75">© 2026 Plumber Municipal Sewer Equipment, Inc. · Gardena, CA</span>
+      <span class="font-mono text-label-sm text-secondary uppercase" data-i18n="footer.mode">Prototipo interactivo V3 · ES / EN</span>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="71c4a5df64a4329b===../../images/hero_vactor_truck.jpg|||645913a93a40415c===../../images/hero_inspection_camera.jpg|||9c22822afa318573===../../images/workshop_pmse.jpg|||f4eda9d7da013ab3===../../images/cat_desasolve.jpg|||645913a93a40415c===../../images/hero_inspection_camera.jpg|||1fd9d3219ad48992===../../images/cat_vactor.jpg|||01ff81108f3363ce===../../images/cat_succion_cono.jpg|||184e046ccd6c61b1===../../images/cat_casas.jpg|||a9a2b4856a2c5507===../../images/cat_partes.jpg|||1fd9d3219ad48992===../../images/cat_vactor.jpg|||1fd9d3219ad48992===../../images/cat_vactor.jpg|||71c4a5df64a4329b===../../images/hero_vactor_truck.jpg|||9c22822afa318573===../../images/workshop_pmse.jpg|||f4eda9d7da013ab3===../../images/cat_desasolve.jpg|||f4eda9d7da013ab3===../../images/cat_desasolve.jpg|||9c22822afa318573===../../images/workshop_pmse.jpg|||a9a2b4856a2c5507===../../images/cat_partes.jpg|||645913a93a40415c===../../images/hero_inspection_camera.jpg|||645913a93a40415c===../../images/hero_inspection_camera.jpg|||184e046ccd6c61b1===../../images/cat_casas.jpg|||a9a2b4856a2c5507===../../images/cat_partes.jpg|||01ff81108f3363ce===../../images/cat_succion_cono.jpg|||01ff81108f3363ce===../../images/cat_succion_cono.jpg|||1fd9d3219ad48992===../../images/cat_vactor.jpg|||9c22822afa318573===../../images/workshop_pmse.jpg|||184e046ccd6c61b1===../../images/cat_casas.jpg|||184e046ccd6c61b1===../../images/cat_casas.jpg|||a9a2b4856a2c5507===../../images/cat_partes.jpg|||645913a93a40415c===../../images/hero_inspection_camera.jpg|||a9a2b4856a2c5507===../../images/cat_partes.jpg|||a9a2b4856a2c5507===../../images/cat_partes.jpg|||9c22822afa318573===../../images/workshop_pmse.jpg|||f4eda9d7da013ab3===../../images/cat_desasolve.jpg">
+    const I18N = {
+      es: {
+        'nav.home': 'Inicio',
+        'nav.catalog': 'Catálogo',
+        'nav.featured': 'Equipo destacado',
+        'nav.contact': 'Contacto',
+        'hero.ctaPrimary': 'Solicitar cotización',
+        'hero.ctaSecondary': 'Explorar catálogo',
+        'trust.1.k': '01 · Maquinaria', 'trust.1.v': 'Venta nuevo y reacondicionado',
+        'trust.2.k': '02 · Taller Gardena', 'trust.2.v': 'Servicio técnico especializado',
+        'trust.3.k': '03 · Inventario', 'trust.3.v': 'Partes, boquillas y mangueras',
+        'trust.4.k': '04 · Ingeniería', 'trust.4.v': 'Asesoría en presión y caudal',
+        'home.catHeading': 'Líneas de equipo',
+        'home.catLink': 'Explorar catálogo completo',
+        'home.yardKicker': 'Disponibilidad inmediata en Gardena, CA',
+        'home.yardHeading': 'Unidades destacadas en patio',
+        'home.yardAll': 'Ver todas las unidades',
+        'workshop.kicker': 'Soporte técnico e ingeniería',
+        'workshop.title': 'Taller propio en Gardena, CA',
+        'workshop.desc': 'Reconstrucción de bombas de alta presión, calibración de sopladores de vacío, pruebas hidráulicas y despacho de refacciones originales para flotas municipales y contratistas.',
+        'workshop.cta': 'Agendar cita en taller',
+        'cat.kicker': 'Inventario PMSE · Gardena, CA',
+        'cat.title': 'Catálogo de maquinaria y partes',
+        'cat.condAll': 'Condición: Todas',
+        'cat.condNew': 'Nuevo',
+        'cat.condRefurb': 'Reacondicionado',
+        'detail.back': 'Volver al catálogo',
+        'detail.tabSpecs': 'Especificaciones',
+        'detail.tabApps': 'Aplicaciones',
+        'detail.tabIncl': 'Incluye',
+        'detail.addQuote': 'Agregar a cotización',
+        'quote.kicker': 'Solicitud B2B sin compromiso',
+        'quote.title': 'Presupuesto y cotización',
+        'quote.successTitle': 'Solicitud enviada al equipo comercial',
+        'quote.successDesc': 'Un especialista de PMSE en Gardena responderá en menos de 24 horas hábiles.',
+        'quote.newBtn': 'Nueva solicitud',
+        'quote.listTitle': 'Equipos seleccionados',
+        'quote.addMore': '+ Agregar equipo',
+        'quote.submit': 'Enviar solicitud de cotización',
+        'form.name': 'Nombre completo *',
+        'form.company': 'Empresa / Municipio *',
+        'form.phone': 'Teléfono *',
+        'form.email': 'Correo electrónico *',
+        'form.notes': 'Notas técnicas o requerimientos de entrega',
+        'contact.kicker': 'Atención directa en patio',
+        'contact.title': 'Contacto y ubicación',
+        'contact.addrLabel': 'Patio y Taller',
+        'contact.phoneLabel': 'Teléfono directo',
+        'contact.hoursLabel': 'Horario',
+        'contact.hoursVal': 'Lunes a Viernes · 7:30 AM – 5:00 PM PST',
+        'contact.formTitle': 'Enviar mensaje técnico',
+        'contact.sentMsg': 'Mensaje recibido. Nuestro taller responderá a la brevedad.',
+        'contact.send': 'Enviar mensaje',
+        'footer.mode': 'Prototipo interactivo V3 · ES / EN'
+      },
+      en: {
+        'nav.home': 'Home',
+        'nav.catalog': 'Catalog',
+        'nav.featured': 'Featured Unit',
+        'nav.contact': 'Contact',
+        'hero.ctaPrimary': 'Request Quote',
+        'hero.ctaSecondary': 'Browse Catalog',
+        'trust.1.k': '01 · Machinery', 'trust.1.v': 'New & refurbished equipment',
+        'trust.2.k': '02 · Gardena Shop', 'trust.2.v': 'Certified service & rebuilds',
+        'trust.3.k': '03 · Parts Stock', 'trust.3.v': 'Nozzles, hoses & pumps',
+        'trust.4.k': '04 · Engineering', 'trust.4.v': 'PSI & GPM flow consulting',
+        'home.catHeading': 'Equipment Lines',
+        'home.catLink': 'Browse full catalog',
+        'home.yardKicker': 'Ready for immediate delivery in Gardena, CA',
+        'home.yardHeading': 'Featured Yard Units',
+        'home.yardAll': 'View all units',
+        'workshop.kicker': 'Technical support & engineering',
+        'workshop.title': 'In-House Service Shop in Gardena, CA',
+        'workshop.desc': 'High-pressure pump rebuilds, vacuum blower calibration, hydraulic testing, and OEM parts dispatch for municipal fleets and licensed contractors.',
+        'workshop.cta': 'Schedule shop service',
+        'cat.kicker': 'PMSE Inventory · Gardena, CA',
+        'cat.title': 'Machinery & Parts Catalog',
+        'cat.condAll': 'Condition: All',
+        'cat.condNew': 'New',
+        'cat.condRefurb': 'Refurbished',
+        'detail.back': 'Back to catalog',
+        'detail.tabSpecs': 'Specifications',
+        'detail.tabApps': 'Applications',
+        'detail.tabIncl': 'Included',
+        'detail.addQuote': 'Add to Quote',
+        'quote.kicker': 'No-obligation B2B inquiry',
+        'quote.title': 'Quote Request',
+        'quote.successTitle': 'Request sent to our sales team',
+        'quote.successDesc': 'A PMSE specialist in Gardena will reply within 24 business hours.',
+        'quote.newBtn': 'New request',
+        'quote.listTitle': 'Selected Equipment',
+        'quote.addMore': '+ Add equipment',
+        'quote.submit': 'Submit Quote Request',
+        'form.name': 'Full Name *',
+        'form.company': 'Company / Municipality *',
+        'form.phone': 'Phone *',
+        'form.email': 'Email *',
+        'form.notes': 'Technical notes or delivery requirements',
+        'contact.kicker': 'Direct yard support',
+        'contact.title': 'Contact & Location',
+        'contact.addrLabel': 'Yard & Service Shop',
+        'contact.phoneLabel': 'Direct Phone',
+        'contact.hoursLabel': 'Hours',
+        'contact.hoursVal': 'Monday – Friday · 7:30 AM – 5:00 PM PST',
+        'contact.formTitle': 'Send technical inquiry',
+        'contact.sentMsg': 'Message received. Our shop team will respond shortly.',
+        'contact.send': 'Send Message',
+        'footer.mode': 'Interactive Prototype V3 · ES / EN'
+      }
+    };
+
+    const SLIDES = [
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsB-M-24mgBugtm8CrOGfQQVPeU8Udr453yb69eUd-VUnKcTqTQbHccZc4pWc5q5NjVnWt9gAiQcdCL7meESYNaP7nOCLru0qJmk8kbridai4LCYo6226dT6TFq5v0hy6oJW810TaAj9wGpzrBXYByaCB14P72Bn0q4wgqhfvT13dQ0nguJfbcp5P44_Rmwfd_V-FX5Dmmy9GbMuS7s6PCUxXEs6Zon53sKKiRUqGgG6hrsu4hbjWM7wMwPg',
+        es: { title: 'Equipos de drenaje, limpieza e inspección', desc: 'Venta de maquinaria pesada, refacciones y servicio técnico certificado para municipios, contratistas y plomeros.' },
+        en: { title: 'Drainage, Sewer Cleaning & Inspection', desc: 'Heavy-duty machinery sales, OEM parts, and certified service for municipalities, contractors, and plumbers.' }
+      },
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn',
+        es: { title: 'Cámaras CCTV y diagnóstico de líneas', desc: 'Localizadores de precisión, cabezales autonivelantes y sistemas portátiles para tuberías de 2" a 36".' },
+        en: { title: 'CCTV Inspection & Line Diagnostics', desc: 'Precision locators, self-leveling camera heads, and portable reels for 2" to 36" pipelines.' }
+      },
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAD-JpO5q6iSCxhPz5OJgxtO6nziTM891Wy8v_cBiImEnySsdVysw5oJAEVCBFx-4xFdn-eW2LTP3WxSnoL7r6DYhCXiZZ1ltYoOWooNsAgEk8A8gnGVqyKg40sHBkJz_DSpfEi7GbbNb8p7kNwM24CvgKwtM5-LlTaBHNihxJS7P9NlWlO57aUN6GfQ8kQu5M-OHLVIFq9uPtnVw_g8Cfu0BT-9syB7CSnaPIUU3jCBZwWmrJY9Izk',
+        es: { title: 'Taller certificado y refacciones en patio', desc: 'Reconstrucción de bombas triplex, mangueras de alta presión y boquillas rotativas listas para envío.' },
+        en: { title: 'Certified Service Shop & In-Stock Parts', desc: 'Triplex pump rebuilds, high-pressure jetting hoses, and rotary nozzles ready for immediate dispatch.' }
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'desasolve', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCp7D58BbBwz7GwhqeicQW6-ccBxy4xKCVugT6Z6BhqEanDVSzlKwHivYaE8lWGmeNMq0HBAfJ-32AQpmCBU5FOwRedFhh1Spg_0pOBPtXr6QNTWmU3tCFCjpV1KWRJiPkyu-tidTYM0wzxoanypjYxxGBZYylRPth-6z_uYq6-wut7EoB5ZK-SX8BOjlXmfopYA6EruqJH9bGWO7xN7vWMiN8iWH9rSgknryAjvM4KCzKdOAxTs0UZ', es: { tag: 'Categoría 01 · Hasta 4,000 PSI', name: 'Maquinaria para desasolvar drenajes' }, en: { tag: 'Category 01 · Up to 4,000 PSI', name: 'Drain Jetting Machinery' } },
+      { id: 'alcantarillado', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn', es: { tag: 'Categoría 02 · Inspección CCTV', name: 'Limpieza de drenajes y alcantarillado' }, en: { tag: 'Category 02 · CCTV Inspection', name: 'Sewer Cleaning & Inspection' } },
+      { id: 'vactor', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAoPpcM0Qgj6uS5Wnsz-iv3ABrSPNX2fpYjvvI3tZBsxmhU_5WviRO5HvPNA4kLKsxzgNpcU4sQSC5tKYp4kHEkFMDSqT7viQTlLw7qtEzMWuym_AppJnXI8S9dtRLyzNVI3gYlUEDcsTSZ7puIWlJrdQuQZg9iQdz_wb1Tr7Fwzla8pfB31DLs8nrhh9J40-LUGPwb1OSa5oldZNNL8iJwv_6-Q9UiCk3PPnoMkoQau_ANg9c', es: { tag: 'Categoría 03 · Combinados', name: 'Equipos tipo Vactor' }, en: { tag: 'Category 03 · Combination', name: 'Vactor-Style Combo Trucks' } },
+      { id: 'succion-cono', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBtJJ_KEqRUSOrzZQgOLlPSt5oKRQ-J8xm7Hu4zaEMb9M6n6HeOUisKtWe27YDnTXehdFlEU_TPLS_Zf2xDuZEPnSvsZBd-MgFrq7zM55MtR11WDBLdG1UaFnE8ygSPRK0g05XH5h_DPiJ6vgIHbXY_UkB-Be04vMtATPJ8o5hqoNKdyepTE7tnnXA2lPGbUTG8RuY_splNfX4klTrM62FSDb4gFwS_3rZ2jnpWWwli6PMFBVG-LvA1JB8', es: { tag: 'Categoría 04 · Vacío cónico', name: 'Sistemas de succión bajo cono' }, en: { tag: 'Category 04 · Cone Vacuum', name: 'Under-Cone Suction Systems' } },
+      { id: 'casas', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBlTLa9VeCBkPrSpttcyKiqaUoYKOKcSEIOJmRYTMtAyI_DxG11Nh3S_Lbvddd-jJIT4b1NbnlCmkPWNNT2_y_a-Be-WQa78J9syeXVqVIOFoNxB1g7MJDcmOY2AIHe-WW4i1hFArY79c_lnqTqua4LaYKY0GeLBJllxmBD8EJaAN5fy_zt3dz_Wpj5Vu7SmY9mFHrKb4Hd9WkvLcsGS33013DuVLq8-JFiPopV8XhRQ28pWA', es: { tag: 'Categoría 05 · Residencial', name: 'Desasolve de drenajes en casas' }, en: { tag: 'Category 05 · Residential', name: 'Residential Drain Cleaning' } },
+      { id: 'partes', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA9suzPOka1ScPNnvM9-QuueBE4GrtXn_AgLbolqZ1nBgF8qVrtbvB0HyJnVq01CTQgk0oaX-qjJLsWsl8wBMDUqNTWZ76xWbFgRBzn2hHynnCS1wl4vRj0RhP5t_wdrl3Rm5s1BPRCJcCRLuv6mGUle-K_jRDfW3RG46_iepCTyyOoIfJbEivvj7l7OaD-gukJT7PRoJNl9qa_txfItGc9NiquUqG5039MUKmlCXNdLZUmeg', es: { tag: 'Categoría 06 · Refacciones', name: 'Partes y accesorios' }, en: { tag: 'Category 06 · OEM Parts', name: 'Parts & Accessories' } }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'vaccon-v311',
+        cat: 'vactor',
+        cond: 'refurb',
+        sku: 'PMSE-V311',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAoPpcM0Qgj6uS5Wnsz-iv3ABrSPNX2fpYjvvI3tZBsxmhU_5WviRO5HvPNA4kLKsxzgNpcU4sQSC5tKYp4kHEkFMDSqT7viQTlLw7qtEzMWuym_AppJnXI8S9dtRLyzNVI3gYlUEDcsTSZ7puIWlJrdQuQZg9iQdz_wb1Tr7Fwzla8pfB31DLs8nrhh9J40-LUGPwb1OSa5oldZNNL8iJwv_6-Q9UiCk3PPnoMkoQau_ANg9c',
+        gallery: ['https://lh3.googleusercontent.com/aida/ALJJyrAoPpcM0Qgj6uS5Wnsz-iv3ABrSPNX2fpYjvvI3tZBsxmhU_5WviRO5HvPNA4kLKsxzgNpcU4sQSC5tKYp4kHEkFMDSqT7viQTlLw7qtEzMWuym_AppJnXI8S9dtRLyzNVI3gYlUEDcsTSZ7puIWlJrdQuQZg9iQdz_wb1Tr7Fwzla8pfB31DLs8nrhh9J40-LUGPwb1OSa5oldZNNL8iJwv_6-Q9UiCk3PPnoMkoQau_ANg9c', 'https://lh3.googleusercontent.com/aida/ALJJyrDsB-M-24mgBugtm8CrOGfQQVPeU8Udr453yb69eUd-VUnKcTqTQbHccZc4pWc5q5NjVnWt9gAiQcdCL7meESYNaP7nOCLru0qJmk8kbridai4LCYo6226dT6TFq5v0hy6oJW810TaAj9wGpzrBXYByaCB14P72Bn0q4wgqhfvT13dQ0nguJfbcp5P44_Rmwfd_V-FX5Dmmy9GbMuS7s6PCUxXEs6Zon53sKKiRUqGgG6hrsu4hbjWM7wMwPg', 'https://lh3.googleusercontent.com/aida/ALJJyrAD-JpO5q6iSCxhPz5OJgxtO6nziTM891Wy8v_cBiImEnySsdVysw5oJAEVCBFx-4xFdn-eW2LTP3WxSnoL7r6DYhCXiZZ1ltYoOWooNsAgEk8A8gnGVqyKg40sHBkJz_DSpfEi7GbbNb8p7kNwM24CvgKwtM5-LlTaBHNihxJS7P9NlWlO57aUN6GfQ8kQu5M-OHLVIFq9uPtnVw_g8Cfu0BT-9syB7CSnaPIUU3jCBZwWmrJY9Izk'],
+        psi: '3,000 PSI', gpm: '80 GPM', tank: '11 YD³', chassis: 'Freightliner 114SD',
+        es: {
+          name: 'Vac-Con V311HNA Combinado',
+          badge: 'Reacondicionado',
+          summary: 'Camión combinado municipal con bomba triplex certificada y pluma telescópica de succión.',
+          specs: ['Presión de trabajo: 3,000 PSI @ 80 GPM', 'Tanque de lodos: 11 yardas cúbicas', 'Agua limpia: 1,300 galones en polietileno'],
+          apps: ['Desazolve de colectores municipales', 'Limpieza de bocas de tormenta', 'Excavación hidro-neumática'],
+          incl: ['Manguera de 1" x 600 ft nueva', 'Juego de 3 boquillas de acero', 'Garantía de taller PMSE 90 días']
+        },
+        en: {
+          name: 'Vac-Con V311HNA Combination Truck',
+          badge: 'Refurbished',
+          summary: 'Municipal combination truck with certified triplex pump and telescoping vacuum boom.',
+          specs: ['Working pressure: 3,000 PSI @ 80 GPM', 'Debris tank: 11 cubic yards', 'Fresh water: 1,300 gal poly tanks'],
+          apps: ['Municipal main sewer jetting', 'Storm drain catch basin cleaning', 'Hydro-excavation'],
+          incl: ['New 1" x 600 ft jetter hose', '3-piece hardened steel nozzle kit', '90-day PMSE shop warranty']
+        }
+      },
+      {
+        id: 'harben-4018',
+        cat: 'desasolve',
+        cond: 'new',
+        sku: 'PMSE-H4018',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCp7D58BbBwz7GwhqeicQW6-ccBxy4xKCVugT6Z6BhqEanDVSzlKwHivYaE8lWGmeNMq0HBAfJ-32AQpmCBU5FOwRedFhh1Spg_0pOBPtXr6QNTWmU3tCFCjpV1KWRJiPkyu-tidTYM0wzxoanypjYxxGBZYylRPth-6z_uYq6-wut7EoB5ZK-SX8BOjlXmfopYA6EruqJH9bGWO7xN7vWMiN8iWH9rSgknryAjvM4KCzKdOAxTs0UZ',
+        gallery: ['https://lh3.googleusercontent.com/aida/ALJJyrCp7D58BbBwz7GwhqeicQW6-ccBxy4xKCVugT6Z6BhqEanDVSzlKwHivYaE8lWGmeNMq0HBAfJ-32AQpmCBU5FOwRedFhh1Spg_0pOBPtXr6QNTWmU3tCFCjpV1KWRJiPkyu-tidTYM0wzxoanypjYxxGBZYylRPth-6z_uYq6-wut7EoB5ZK-SX8BOjlXmfopYA6EruqJH9bGWO7xN7vWMiN8iWH9rSgknryAjvM4KCzKdOAxTs0UZ', 'https://lh3.googleusercontent.com/aida/ALJJyrAD-JpO5q6iSCxhPz5OJgxtO6nziTM891Wy8v_cBiImEnySsdVysw5oJAEVCBFx-4xFdn-eW2LTP3WxSnoL7r6DYhCXiZZ1ltYoOWooNsAgEk8A8gnGVqyKg40sHBkJz_DSpfEi7GbbNb8p7kNwM24CvgKwtM5-LlTaBHNihxJS7P9NlWlO57aUN6GfQ8kQu5M-OHLVIFq9uPtnVw_g8Cfu0BT-9syB7CSnaPIUU3jCBZwWmrJY9Izk', 'https://lh3.googleusercontent.com/aida/ALJJyrA9suzPOka1ScPNnvM9-QuueBE4GrtXn_AgLbolqZ1nBgF8qVrtbvB0HyJnVq01CTQgk0oaX-qjJLsWsl8wBMDUqNTWZ76xWbFgRBzn2hHynnCS1wl4vRj0RhP5t_wdrl3Rm5s1BPRCJcCRLuv6mGUle-K_jRDfW3RG46_iepCTyyOoIfJbEivvj7l7OaD-gukJT7PRoJNl9qa_txfItGc9NiquUqG5039MUKmlCXNdLZUmeg'],
+        psi: '4,000 PSI', gpm: '18 GPM', tank: '300 GAL', chassis: 'Remolque Tandem',
+        es: {
+          name: 'Hydro-Jetter Remolque 4000 PSI',
+          badge: 'Nuevo',
+          summary: 'Unidad compacta sobre remolque tándem ideal para contratistas y líneas comerciales.',
+          specs: ['Bomba radial de 4,000 PSI @ 18 GPM', 'Motor diésel Tier 4 Final 68 HP', 'Carrete hidráulico de velocidad variable'],
+          apps: ['Líneas comerciales de restaurantes', 'Desazolve de tubería de 4" a 18"', 'Remoción de grasa y raíces'],
+          incl: ['Manguera termoplástica 1/2" x 500 ft', 'Boquilla penetradora y rotativa', 'Control remoto inalámbrico']
+        },
+        en: {
+          name: 'Trailer Hydro-Jetter 4000 PSI',
+          badge: 'New',
+          summary: 'Compact tandem-axle trailer jetter built for commercial contractors and municipal crews.',
+          specs: ['Radial pump 4,000 PSI @ 18 GPM', 'Tier 4 Final 68 HP diesel engine', 'Variable-speed hydraulic hose reel'],
+          apps: ['Commercial restaurant grease lines', '4" to 18" sewer main clearing', 'Root and scale removal'],
+          incl: ['1/2" x 500 ft thermoplastic hose', 'Penetrator & rotary nozzle set', 'Wireless remote control']
+        }
+      },
+      {
+        id: 'cctv-pro',
+        cat: 'alcantarillado',
+        cond: 'new',
+        sku: 'PMSE-CCTV9',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn',
+        gallery: ['https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn', 'https://lh3.googleusercontent.com/aida/ALJJyrBlTLa9VeCBkPrSpttcyKiqaUoYKOKcSEIOJmRYTMtAyI_DxG11Nh3S_Lbvddd-jJIT4b1NbnlCmkPWNNT2_y_a-Be-WQa78J9syeXVqVIOFoNxB1g7MJDcmOY2AIHe-WW4i1hFArY79c_lnqTqua4LaYKY0GeLBJllxmBD8EJaAN5fy_zt3dz_Wpj5Vu7SmY9mFHrKb4Hd9WkvLcsGS33013DuVLq8-JFiPopV8XhRQ28pWA', 'https://lh3.googleusercontent.com/aida/ALJJyrA9suzPOka1ScPNnvM9-QuueBE4GrtXn_AgLbolqZ1nBgF8qVrtbvB0HyJnVq01CTQgk0oaX-qjJLsWsl8wBMDUqNTWZ76xWbFgRBzn2hHynnCS1wl4vRj0RhP5t_wdrl3Rm5s1BPRCJcCRLuv6mGUle-K_jRDfW3RG46_iepCTyyOoIfJbEivvj7l7OaD-gukJT7PRoJNl9qa_txfItGc9NiquUqG5039MUKmlCXNdLZUmeg'],
+        psi: 'IP68', gpm: '200 FT', tank: 'HD 1080p', chassis: 'Portátil',
+        es: {
+          name: 'Cámara CCTV Autonivelante 200 ft',
+          badge: 'Nuevo',
+          summary: 'Sistema portátil de inspección con sonda de 512 Hz integrada y grabación en USB.',
+          specs: ['Cable de empuje de 200 ft con contador', 'Cabezal zafiro autonivelante LED', 'Transmisor sonda 512 Hz integrado'],
+          apps: ['Inspección previa y posterior a limpieza', 'Localización exacta de fracturas', 'Reportes para clientes y municipios'],
+          incl: ['Monitor HD 10" antirreflejo', 'Centradores de 3" y 6"', 'Maleta rígida de transporte']
+        },
+        en: {
+          name: 'Self-Leveling CCTV Camera 200 ft',
+          badge: 'New',
+          summary: 'Portable sewer inspection reel with built-in 512 Hz sonde and USB video recording.',
+          specs: ['200 ft push-rod with footage counter', 'Sapphire self-leveling LED head', 'Integrated 512 Hz sonde transmitter'],
+          apps: ['Pre- and post-jetting inspection', 'Pinpoint pipe break locating', 'Client & municipal video reports'],
+          incl: ['10" sunlight-readable HD monitor', '3" and 6" pipe skids', 'Heavy-duty transport case']
+        }
+      },
+      {
+        id: 'cono-vac',
+        cat: 'succion-cono',
+        cond: 'refurb',
+        sku: 'PMSE-SC04',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBtJJ_KEqRUSOrzZQgOLlPSt5oKRQ-J8xm7Hu4zaEMb9M6n6HeOUisKtWe27YDnTXehdFlEU_TPLS_Zf2xDuZEPnSvsZBd-MgFrq7zM55MtR11WDBLdG1UaFnE8ygSPRK0g05XH5h_DPiJ6vgIHbXY_UkB-Be04vMtATPJ8o5hqoNKdyepTE7tnnXA2lPGbUTG8RuY_splNfX4klTrM62FSDb4gFwS_3rZ2jnpWWwli6PMFBVG-LvA1JB8',
+        gallery: ['https://lh3.googleusercontent.com/aida/ALJJyrBBtJJ_KEqRUSOrzZQgOLlPSt5oKRQ-J8xm7Hu4zaEMb9M6n6HeOUisKtWe27YDnTXehdFlEU_TPLS_Zf2xDuZEPnSvsZBd-MgFrq7zM55MtR11WDBLdG1UaFnE8ygSPRK0g05XH5h_DPiJ6vgIHbXY_UkB-Be04vMtATPJ8o5hqoNKdyepTE7tnnXA2lPGbUTG8RuY_splNfX4klTrM62FSDb4gFwS_3rZ2jnpWWwli6PMFBVG-LvA1JB8', 'https://lh3.googleusercontent.com/aida/ALJJyrAoPpcM0Qgj6uS5Wnsz-iv3ABrSPNX2fpYjvvI3tZBsxmhU_5WviRO5HvPNA4kLKsxzgNpcU4sQSC5tKYp4kHEkFMDSqT7viQTlLw7qtEzMWuym_AppJnXI8S9dtRLyzNVI3gYlUEDcsTSZ7puIWlJrdQuQZg9iQdz_wb1Tr7Fwzla8pfB31DLs8nrhh9J40-LUGPwb1OSa5oldZNNL8iJwv_6-Q9UiCk3PPnoMkoQau_ANg9c', 'https://lh3.googleusercontent.com/aida/ALJJyrAD-JpO5q6iSCxhPz5OJgxtO6nziTM891Wy8v_cBiImEnySsdVysw5oJAEVCBFx-4xFdn-eW2LTP3WxSnoL7r6DYhCXiZZ1ltYoOWooNsAgEk8A8gnGVqyKg40sHBkJz_DSpfEi7GbbNb8p7kNwM24CvgKwtM5-LlTaBHNihxJS7P9NlWlO57aUN6GfQ8kQu5M-OHLVIFq9uPtnVw_g8Cfu0BT-9syB7CSnaPIUU3jCBZwWmrJY9Izk'],
+        psi: '27" Hg', gpm: '3,200 CFM', tank: '8 YD³', chassis: 'Isuzu NPR-HD',
+        es: {
+          name: 'Sistema Succión Bajo Cono 3200 CFM',
+          badge: 'Reacondicionado',
+          summary: 'Unidad ágil de vacío cónico para pozos de visita estrechos y zonas urbanas.',
+          specs: ['Soplador de lóbulos 3,200 CFM', 'Vacío máximo 27" Hg', 'Descarga hidráulica trasera'],
+          apps: ['Limpieza de pozos bajo cono', 'Trampas de grasa industriales', 'Zonas urbanas de acceso reducido'],
+          incl: ['Tubo de succión de aluminio 6"', 'Codo y adaptador rápido', 'Servicio completo de aceite']
+        },
+        en: {
+          name: 'Under-Cone Vacuum System 3200 CFM',
+          badge: 'Refurbished',
+          summary: 'Agile cone-vacuum unit engineered for narrow manholes and tight urban access.',
+          specs: ['3,200 CFM rotary lobe blower', '27" Hg maximum vacuum', 'Hydraulic rear dump door'],
+          apps: ['Under-cone manhole cleaning', 'Industrial grease traps', 'Tight urban alleyways'],
+          incl: ['6" aluminum suction tubes', 'Quick-lock elbow & coupler', 'Full blower oil service']
+        }
+      },
+      {
+        id: 'snake-res',
+        cat: 'casas',
+        cond: 'new',
+        sku: 'PMSE-RES1',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBlTLa9VeCBkPrSpttcyKiqaUoYKOKcSEIOJmRYTMtAyI_DxG11Nh3S_Lbvddd-jJIT4b1NbnlCmkPWNNT2_y_a-Be-WQa78J9syeXVqVIOFoNxB1g7MJDcmOY2AIHe-WW4i1hFArY79c_lnqTqua4LaYKY0GeLBJllxmBD8EJaAN5fy_zt3dz_Wpj5Vu7SmY9mFHrKb4Hd9WkvLcsGS33013DuVLq8-JFiPopV8XhRQ28pWA',
+        gallery: ['https://lh3.googleusercontent.com/aida/ALJJyrBlTLa9VeCBkPrSpttcyKiqaUoYKOKcSEIOJmRYTMtAyI_DxG11Nh3S_Lbvddd-jJIT4b1NbnlCmkPWNNT2_y_a-Be-WQa78J9syeXVqVIOFoNxB1g7MJDcmOY2AIHe-WW4i1hFArY79c_lnqTqua4LaYKY0GeLBJllxmBD8EJaAN5fy_zt3dz_Wpj5Vu7SmY9mFHrKb4Hd9WkvLcsGS33013DuVLq8-JFiPopV8XhRQ28pWA', 'https://lh3.googleusercontent.com/aida/ALJJyrA9suzPOka1ScPNnvM9-QuueBE4GrtXn_AgLbolqZ1nBgF8qVrtbvB0HyJnVq01CTQgk0oaX-qjJLsWsl8wBMDUqNTWZ76xWbFgRBzn2hHynnCS1wl4vRj0RhP5t_wdrl3Rm5s1BPRCJcCRLuv6mGUle-K_jRDfW3RG46_iepCTyyOoIfJbEivvj7l7OaD-gukJT7PRoJNl9qa_txfItGc9NiquUqG5039MUKmlCXNdLZUmeg', 'https://lh3.googleusercontent.com/aida/ALJJyrD08UpdGWqd3fKQ9TX9Ta-DIYbbtIHO1IHz5H_aSf4ns0dnUkaDKITIhMnCYRifdfrW71eM7ZLRL3B1cPQMGTOa1Cbsdw_BX_Z3zaLy9drTvrkbmBg-i0mjYhkfELci9Eak2n5V1Wu7WtQv7FtIkMoEywfCXsoIR2_VQ-VmB6QPMaPjfrtvFupDh1D6E7F8XvVX1k-Me0U9YZcB8s5-3UUXeIWPVsz4zGHgPEew9EKQSl7ak8U1l7ZW9XnnbEaoFJhn'],
+        psi: '1/2 HP', gpm: '100 FT', tank: '3/4"', chassis: 'Carro acero',
+        es: {
+          name: 'Destapadora Eléctrica Residencial',
+          badge: 'Nuevo',
+          summary: 'Tambor cerrado con cable de núcleo sólido ideal para plomeros residenciales.',
+          specs: ['Motor de 1/2 HP con reversa', 'Cable de 3/4" x 100 ft', 'Avance automático neumático'],
+          apps: ['Drenajes domiciliarios de 2" a 6"', 'Raíces ligeras y obstrucciones', 'Edificios multifamiliares'],
+          incl: ['Juego de 5 cuchillas intercambiables', 'Guantes reforzados de cuero', 'Pedal neumático']
+        },
+        en: {
+          name: 'Residential Electric Drain Machine',
+          badge: 'New',
+          summary: 'Enclosed drum machine with solid-core cable built for residential plumbers.',
+          specs: ['1/2 HP reversible motor', '3/4" x 100 ft inner-core cable', 'Air-actuated auto feed'],
+          apps: ['2" to 6" residential drain lines', 'Light root & blockage clearing', 'Multi-family buildings'],
+          incl: ['5-piece cutter blade kit', 'Reinforced leather mitts', 'Pneumatic foot pedal']
+        }
+      },
+      {
+        id: 'nozzle-kit',
+        cat: 'partes',
+        cond: 'new',
+        sku: 'PMSE-NZ08',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA9suzPOka1ScPNnvM9-QuueBE4GrtXn_AgLbolqZ1nBgF8qVrtbvB0HyJnVq01CTQgk0oaX-qjJLsWsl8wBMDUqNTWZ76xWbFgRBzn2hHynnCS1wl4vRj0RhP5t_wdrl3Rm5s1BPRCJcCRLuv6mGUle-K_jRDfW3RG46_iepCTyyOoIfJbEivvj7l7OaD-gukJT7PRoJNl9qa_txfItGc9NiquUqG5039MUKmlCXNdLZUmeg',
+        gallery: ['https://lh3.googleusercontent.com/aida/ALJJyrA9suzPOka1ScPNnvM9-QuueBE4GrtXn_AgLbolqZ1nBgF8qVrtbvB0HyJnVq01CTQgk0oaX-qjJLsWsl8wBMDUqNTWZ76xWbFgRBzn2hHynnCS1wl4vRj0RhP5t_wdrl3Rm5s1BPRCJcCRLuv6mGUle-K_jRDfW3RG46_iepCTyyOoIfJbEivvj7l7OaD-gukJT7PRoJNl9qa_txfItGc9NiquUqG5039MUKmlCXNdLZUmeg', 'https://lh3.googleusercontent.com/aida/ALJJyrAD-JpO5q6iSCxhPz5OJgxtO6nziTM891Wy8v_cBiImEnySsdVysw5oJAEVCBFx-4xFdn-eW2LTP3WxSnoL7r6DYhCXiZZ1ltYoOWooNsAgEk8A8gnGVqyKg40sHBkJz_DSpfEi7GbbNb8p7kNwM24CvgKwtM5-LlTaBHNihxJS7P9NlWlO57aUN6GfQ8kQu5M-OHLVIFq9uPtnVw_g8Cfu0BT-9syB7CSnaPIUU3jCBZwWmrJY9Izk', 'https://lh3.googleusercontent.com/aida/ALJJyrCp7D58BbBwz7GwhqeicQW6-ccBxy4xKCVugT6Z6BhqEanDVSzlKwHivYaE8lWGmeNMq0HBAfJ-32AQpmCBU5FOwRedFhh1Spg_0pOBPtXr6QNTWmU3tCFCjpV1KWRJiPkyu-tidTYM0wzxoanypjYxxGBZYylRPth-6z_uYq6-wut7EoB5ZK-SX8BOjlXmfopYA6EruqJH9bGWO7xN7vWMiN8iWH9rSgknryAjvM4KCzKdOAxTs0UZ'],
+        psi: '5,000 PSI', gpm: '1" NPT', tank: 'Acero', chassis: 'En stock',
+        es: {
+          name: 'Kit Boquillas Rotativas y Manguera',
+          badge: 'Nuevo',
+          summary: 'Boquillas fresadoras de acero endurecido y acoplamientos rápidos de alta presión.',
+          specs: ['Presión nominal hasta 5,000 PSI', 'Rosca 1" NPT estándar municipal', 'Insertos cerámicos reemplazables'],
+          apps: ['Mantenimiento preventivo de redes', 'Corte de raíces y sedimento', 'Repuesto inmediato en campo'],
+          incl: ['Boquilla rotativa turbo', 'Boquilla penetradora frontal', 'Destorcedor giratorio']
+        },
+        en: {
+          name: 'Rotary Nozzle & Hose Kit',
+          badge: 'New',
+          summary: 'Hardened steel milling nozzles and high-pressure quick-connect couplings.',
+          specs: ['Rated up to 5,000 PSI', 'Standard 1" NPT municipal thread', 'Replaceable ceramic inserts'],
+          apps: ['Preventive sewer maintenance', 'Root & sediment cutting', 'Field replacement kit'],
+          incl: ['Turbo rotary nozzle', 'Front penetrator nozzle', 'High-pressure swivel']
+        }
+      }
+    ];
+
+    const state = {
+      lang: 'es',
+      view: 'home',
+      slide: 0,
+      catFilter: 'all',
+      selectedId: 'vaccon-v311',
+      detailTab: 'specs',
+      detailImgIdx: 0,
+      quoteIds: ['vaccon-v311', 'harben-4018']
+    };
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      const esBtn = document.getElementById('btn-lang-es');
+      const enBtn = document.getElementById('btn-lang-en');
+      if (lang === 'es') {
+        esBtn.className = 'px-2.5 py-1 bg-primary text-on-primary font-label text-label-sm uppercase transition-colors duration-state-change';
+        enBtn.className = 'px-2.5 py-1 text-on-carbony/80 hover:text-on-carbony font-label text-label-sm uppercase transition-colors duration-state-change';
+      } else {
+        enBtn.className = 'px-2.5 py-1 bg-primary text-on-primary font-label text-label-sm uppercase transition-colors duration-state-change';
+        esBtn.className = 'px-2.5 py-1 text-on-carbony/80 hover:text-on-carbony font-label text-label-sm uppercase transition-colors duration-state-change';
+      }
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.getElementById('filter-search').placeholder = lang === 'es' ? 'Buscar modelo, PSI, marca...' : 'Search model, PSI, brand...';
+      document.getElementById('c-name').placeholder = lang === 'es' ? 'Nombre' : 'Name';
+      document.getElementById('c-email').placeholder = lang === 'es' ? 'Correo electrónico' : 'Email';
+      document.getElementById('c-msg').placeholder = lang === 'es' ? 'Consulta sobre equipos, refacciones o servicio en taller...' : 'Inquiry about machinery, parts or shop service...';
+      updateQuoteHeader();
+      renderSlide();
+      renderHomeCategories();
+      renderHomeFeatured();
+      renderCatalog();
+      renderDetail();
+      renderQuoteList();
+    }
+
+    function navigate(view) {
+      state.view = view;
+      ['home', 'catalog', 'detail', 'quote', 'contact'].forEach(v => {
+        document.getElementById('view-' + v).hidden = (v !== view);
+      });
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === view;
+        btn.className = active
+          ? 'nav-link text-secondary font-semibold transition-colors duration-state-change'
+          : 'nav-link text-on-carbony/80 hover:text-secondary transition-colors duration-state-change';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setSlide(idx) {
+      state.slide = idx;
+      renderSlide();
+    }
+    function nextSlide() {
+      state.slide = (state.slide + 1) % SLIDES.length;
+      renderSlide();
+    }
+    function renderSlide() {
+      const s = SLIDES[state.slide];
+      document.getElementById('hero-img').src = s.img;
+      document.getElementById('hero-title').textContent = s[state.lang].title;
+      document.getElementById('hero-desc').textContent = s[state.lang].desc;
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('pip-' + i).className = i === state.slide
+          ? 'w-10 h-1.5 bg-secondary rounded-sm transition-colors duration-state-change'
+          : 'w-10 h-1.5 bg-on-carbony/35 hover:bg-on-carbony/75 rounded-sm transition-colors duration-state-change';
+      }
+    }
+
+    function openCatalogFilter(catId) {
+      state.catFilter = catId;
+      navigate('catalog');
+      renderCatalog();
+    }
+
+    function renderHomeCategories() {
+      const grid = document.getElementById('home-categories-grid');
+      grid.innerHTML = CATEGORIES.map(c => `
+        <button type="button" onclick="openCatalogFilter('${c.id}')" class="text-left group border border-outline-variant rounded overflow-hidden bg-surface hover:border-primary transition-colors duration-state-change flex flex-col">
+          <div class="h-52 w-full overflow-hidden bg-surface-container">
+            <img src="${c.img}" alt="${c[state.lang].name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-primary">${c[state.lang].tag}</span>
+            <h3 class="font-headline text-title-lg uppercase text-on-surface">${c[state.lang].name}</h3>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function productCardHTML(p) {
+      const d = p[state.lang];
+      const viewLabel = state.lang === 'es' ? 'Ver ficha' : 'View specs';
+      const addLabel = state.lang === 'es' ? '+ Cotizar' : '+ Quote';
+      return `
+        <article class="bg-surface border border-outline-variant rounded overflow-hidden flex flex-col h-full">
+          <div class="h-48 w-full overflow-hidden bg-carbony relative">
+            <img src="${p.img}" alt="${d.name}" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-1 bg-primary-container text-on-primary-container rounded font-label text-label-sm uppercase">${d.badge}</span>
+          </div>
+          <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">${p.sku}</span>
+              <h3 class="font-headline text-title-lg uppercase text-on-surface mt-0.5">${d.name}</h3>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">${d.summary}</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant font-mono text-mono-md text-on-surface tabular-nums">
+              <span>${p.psi}</span>
+              <span>${p.gpm}</span>
+              <span>${p.tank}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <button type="button" onclick="openDetail('${p.id}')" class="py-2.5 border border-outline rounded font-label text-label-sm uppercase text-on-surface hover:border-primary transition-colors duration-state-change">${viewLabel}</button>
+              <button type="button" onclick="addToQuote('${p.id}')" class="py-2.5 bg-secondary text-on-secondary rounded font-label text-label-sm uppercase hover:bg-secondary-hover transition-colors duration-state-change">${addLabel}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeFeatured() {
+      document.getElementById('home-featured-grid').innerHTML = PRODUCTS.slice(0, 3).map(productCardHTML).join('');
+    }
+
+    function renderCatalog() {
+      const pills = document.getElementById('cat-pills');
+      const allLabel = state.lang === 'es' ? 'Todos' : 'All';
+      const cats = [{ id: 'all', label: allLabel }, ...CATEGORIES.map(c => ({ id: c.id, label: c[state.lang].name.split(' ')[0] }))];
+      pills.innerHTML = cats.map(c => {
+        const active = state.catFilter === c.id;
+        return `<button type="button" onclick="state.catFilter='${c.id}'; renderCatalog();" class="px-3 py-1.5 rounded font-label text-label-sm uppercase transition-colors duration-state-change ${active ? 'bg-primary text-on-primary' : 'bg-surface-container-low text-on-surface hover:bg-surface-container'}">${c.label}</button>`;
+      }).join('');
+
+      const cond = document.getElementById('filter-condition').value;
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        if (state.catFilter !== 'all' && p.cat !== state.catFilter) return false;
+        if (cond !== 'all' && p.cond !== cond) return false;
+        if (q) {
+          const hay = (p[state.lang].name + ' ' + p.psi + ' ' + p.sku + ' ' + p.chassis).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('catalog-count').textContent = `${filtered.length} ${state.lang === 'es' ? 'unidades' : 'units'}`;
+      document.getElementById('catalog-grid').innerHTML = filtered.map(productCardHTML).join('');
+    }
+
+    function openDetail(id) {
+      state.selectedId = id;
+      state.detailImgIdx = 0;
+      state.detailTab = 'specs';
+      navigate('detail');
+      renderDetail();
+    }
+
+    function setDetailTab(tab) {
+      state.detailTab = tab;
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const p = PRODUCTS.find(x => x.id === state.selectedId) || PRODUCTS[0];
+      const d = p[state.lang];
+      document.getElementById('detail-breadcrumb').textContent = d.name;
+      document.getElementById('detail-main-img').src = p.gallery[state.detailImgIdx];
+      document.getElementById('detail-thumbs').innerHTML = p.gallery.map((g, i) => `
+        <button type="button" onclick="state.detailImgIdx=${i}; renderDetail();" class="h-20 rounded overflow-hidden border-2 ${i === state.detailImgIdx ? 'border-primary' : 'border-outline-variant'}">
+          <img src="${g}" alt="" class="w-full h-full object-cover">
+        </button>
+      `).join('');
+      document.getElementById('detail-badge').textContent = d.badge;
+      document.getElementById('detail-sku').textContent = `SKU: ${p.sku}`;
+      document.getElementById('detail-title').textContent = d.name;
+      document.getElementById('detail-summary').textContent = d.summary;
+
+      const labels = state.lang === 'es'
+        ? ['Presión / Rating', 'Caudal / Alcance', 'Capacidad', 'Chasis / Formato']
+        : ['Pressure / Rating', 'Flow / Reach', 'Capacity', 'Chassis / Format'];
+      const vals = [p.psi, p.gpm, p.tank, p.chassis];
+      document.getElementById('detail-kpis').innerHTML = labels.map((l, i) => `
+        <div class="bg-surface border border-outline-variant rounded p-2.5">
+          <span class="font-label text-label-sm uppercase text-on-surface-variant">${l}</span>
+          <p class="font-mono text-title-md text-on-surface tabular-nums mt-0.5">${vals[i]}</p>
+        </div>
+      `).join('');
+
+      ['specs', 'apps', 'incl'].forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        el.className = t === state.detailTab
+          ? 'pb-2 border-b-2 border-primary font-label text-label-sm uppercase text-primary'
+          : 'pb-2 border-b-2 border-transparent font-label text-label-sm uppercase text-on-surface-variant hover:text-on-surface';
+      });
+      document.getElementById('detail-tab-content').innerHTML = d[state.detailTab].map(item => `
+        <li class="flex items-start gap-2">
+          <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">check_small</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+    }
+
+    function addCurrentToQuote() { addToQuote(state.selectedId); }
+    function addToQuote(id) {
+      if (!state.quoteIds.includes(id)) state.quoteIds.push(id);
+      updateQuoteHeader();
+      renderQuoteList();
+      showToast(state.lang === 'es' ? 'Equipo agregado a cotización' : 'Equipment added to quote');
+    }
+    function removeFromQuote(id) {
+      state.quoteIds = state.quoteIds.filter(x => x !== id);
+      updateQuoteHeader();
+      renderQuoteList();
+    }
+    function updateQuoteHeader() {
+      const label = state.lang === 'es' ? 'Cotizar' : 'Quote';
+      document.getElementById('header-quote-label').textContent = `${label} (${state.quoteIds.length})`;
+    }
+    function renderQuoteList() {
+      const list = document.getElementById('quote-items-list');
+      if (state.quoteIds.length === 0) {
+        list.innerHTML = `<p class="font-body text-body-md text-on-surface-variant py-4">${state.lang === 'es' ? 'No hay equipos seleccionados aún.' : 'No equipment selected yet.'}</p>`;
+        return;
+      }
+      list.innerHTML = state.quoteIds.map(id => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center justify-between gap-3 p-2.5 bg-surface-container-low border border-outline-variant rounded">
+            <div class="flex items-center gap-3">
+              <img src="${p.img}" alt="" class="w-14 h-12 object-cover rounded">
+              <div>
+                <p class="font-headline text-title-md uppercase text-on-surface">${p[state.lang].name}</p>
+                <span class="font-mono text-label-sm text-on-surface-variant">${p.sku} · ${p.psi}</span>
+              </div>
+            </div>
+            <button type="button" onclick="removeFromQuote('${p.id}')" aria-label="Remove" class="text-on-surface-variant hover:text-error p-1">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+    function submitQuote(e) {
+      e.preventDefault();
+      document.getElementById('quote-success').hidden = false;
+    }
+    function resetQuoteForm() {
+      document.getElementById('quote-success').hidden = true;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+    }
+
+    setLang('es');
+  </script>
+
+
+</body></html>
