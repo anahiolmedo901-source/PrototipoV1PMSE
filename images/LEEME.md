@@ -1,7 +1,7 @@
 # Fotos de los prototipos
 
-Estos archivos son imágenes provisionales. Para poner una foto real, guárdala en
-esta carpeta **con el mismo nombre** y reemplaza el archivo. No hay que tocar código.
+Para cambiar una foto, reemplaza el archivo por otro **con el mismo nombre**.
+No hay que tocar código.
 
 | Archivo | Dónde se ve |
 |---|---|
